@@ -41,8 +41,16 @@ public class BookController {
     }
 
     @GetMapping("/api/books/{bookId}")
-   public Optional<Book> getBookById(@PathVariable Long bookId){
-    return bookService.getBookById(bookId);
+   public ResponseEntity<Book> getBookById(@PathVariable Long bookId){
+    Optional<Book> b= bookService.getBookById(bookId);
+    Book a= b.get();
+    if(a!=null){
+        return new ResponseEntity<>(a,HttpStatus.OK);
+    }
+    else{
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
    }
 
    @PutMapping("/api/books/{bookId}")
