@@ -1,5 +1,7 @@
 package com.examly.springapp.exceptions;
 
-public class BookException {
-
+public class BookException extends Exception{
+    public BookException(String message){
+        super(message);
+    }
 }
