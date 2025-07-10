@@ -8,6 +8,6 @@ import com.examly.springapp.model.BookRentalRequest;
 @Repository
 public interface BookRentalRequestRepo extends JpaRepository<BookRentalRequest,Long> {
 
-    // boolean existsByUserIdAndBookId(Long userId,Long bookId);
+    boolean existsByUserIdAndBookId(Long userId,Long bookId);
 
 }
