@@ -1,5 +1,13 @@
 package com.examly.springapp.repository;
 
-public interface BookRentalRequestRepo {
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.examly.springapp.model.BookRentalRequest;
+
+@Repository
+public interface BookRentalRequestRepo extends JpaRepository<BookRentalRequest,Long> {
+
+    // boolean existsByUserIdAndBookId(Long userId,Long bookId);
 
 }
