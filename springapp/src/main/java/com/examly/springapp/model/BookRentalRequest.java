@@ -28,7 +28,7 @@ public class BookRentalRequest {
     @JsonBackReference
     private Book book;
 
-    private LocalDate requesDate;
+    private LocalDate requestDate;
     private LocalDate returnDate;
     private String status;
     private String comments;
@@ -36,12 +36,12 @@ public class BookRentalRequest {
     public BookRentalRequest() {
     }
 
-    public BookRentalRequest(Long rentalId, User user, Book book, LocalDate requesDate, LocalDate returnDate,
+    public BookRentalRequest(Long rentalId, User user, Book book, LocalDate requestDate, LocalDate returnDate,
             String status, String comments) {
         this.rentalId = rentalId;
         this.user = user;
         this.book = book;
-        this.requesDate = requesDate;
+        this.requestDate = requestDate;
         this.returnDate = returnDate;
         this.status = status;
         this.comments = comments;
@@ -71,12 +71,12 @@ public class BookRentalRequest {
         this.book = book;
     }
 
-    public LocalDate getRequesDate() {
-        return requesDate;
+    public LocalDate getRequestDate() {
+        return requestDate;
     }
 
-    public void setRequesDate(LocalDate requesDate) {
-        this.requesDate = requesDate;
+    public void setRequestDate(LocalDate requesDate) {
+        this.requestDate = requesDate;
     }
 
     public LocalDate getReturnDate() {
