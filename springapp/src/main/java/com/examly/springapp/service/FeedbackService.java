@@ -1,5 +1,13 @@
 package com.examly.springapp.service;
 
-public interface FeedbackService {
+import java.util.List;
 
+import com.examly.springapp.model.Feedback;
+
+public interface FeedbackService {
+    public abstract Feedback createFeedback(Feedback feedback);
+    public abstract Feedback getFeedbackById(Long id);
+    public abstract List<Feedback> getAllFeedbacks();
+    public abstract boolean deleteFeedback(Long id);
+    public abstract List<Feedback> getFeedbacksByUserId(Long userId);
 }
