@@ -8,6 +8,7 @@ import com.examly.springapp.model.User;
 
 public interface UserRepo extends JpaRepository<User,Long>{
 
+    boolean existsByEmail(String email) throws Exception;
     User findByEmail(String email);
 
     @Query("select u.id from User u where u.email=:e")
