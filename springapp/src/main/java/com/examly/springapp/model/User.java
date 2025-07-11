@@ -18,7 +18,7 @@ import jakarta.persistence.OneToMany;
 public class User {
 
     @Id
-    @GeneratedValue(strategy=GenerationType.AUTO)
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long  id;
     // private Long userId;
     @Column(unique = true)
@@ -28,28 +28,45 @@ public class User {
     private String mobileNumber;
     private String userRole;
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    @JsonManagedReference
+    @JsonManagedReference(value = "user-rental")
     private List<BookRentalRequest> bookRentalRequests = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    @JsonManagedReference(value = "user-feedback")
+    private List<Feedback> feedback = new ArrayList<>();
 
     public User() {
     }
     
-    public User(Long userId, String email, String password, String username, String mobileNumber, String userRole) {
+    public User(Long userId, String email, String password, String username, String mobileNumber, String userRole, List<Feedback> feedback) {
         this.id = userId;
         this.email = email;
         this.password = password;
         this.username = username;
         this.mobileNumber = mobileNumber;
         this.userRole = userRole;
+        this.feedback = feedback;
     }
 
     public User(List<BookRentalRequest> bookRentalRequests) {
         this.bookRentalRequests = bookRentalRequests;
     }
 
+
+
+    public List<Feedback> getFeedback() {
+        return feedback;
+    }
+
+    public void setFeedback(List<Feedback> feedback) {
+        this.feedback = feedback;
+    }
+
     public Long getUserId() {
         return id;
     }
+
+   
 
     public void setUserId(Long userId) {
         this.id = userId;
