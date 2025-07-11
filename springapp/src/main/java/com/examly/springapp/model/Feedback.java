@@ -23,7 +23,8 @@ public class Feedback {
     private LocalDate date;
 
     @ManyToOne
-    @JoinColumn(name = "userId", nullable = false)
+    // @JoinColumn(name = "userId", nullable = false)
+    @JoinColumn(name = "id", nullable = false)
     @JsonBackReference
     private User user;
 
