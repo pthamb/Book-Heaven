@@ -16,7 +16,8 @@ import jakarta.persistence.OneToMany;
 public class Book {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private long bookId;
+    // private Long bookId
+    private long id;
     private String title;
     private String author;
     private String genre;
@@ -36,7 +37,7 @@ public class Book {
 
     public Book(long bookId, String title, String author, String genre, String description, double rentalFee,
             boolean isAvailable, String coverImage, List<BookRentalRequest> bookRentalRequest) {
-        this.bookId = bookId;
+        this.id = bookId;
         this.title = title;
         this.author = author;
         this.genre = genre;
@@ -48,11 +49,11 @@ public class Book {
     }
 
     public long getBookId() {
-        return bookId;
+        return id;
     }
 
     public void setBookId(long bookId) {
-        this.bookId = bookId;
+        this.id = bookId;
     }
 
     public String getTitle() {
