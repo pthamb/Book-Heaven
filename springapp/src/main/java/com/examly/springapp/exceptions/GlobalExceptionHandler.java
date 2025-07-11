@@ -20,12 +20,17 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DuplicateBookException.class)
     public ResponseEntity<String> handleDuplicate(DuplicateBookException db){
-        return new ResponseEntity<>(db.getMessage(), HttpStatus.CONFLICT);
+        return new ResponseEntity<>(db.getMessage(), HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(UsernameNotFoundException.class)
     public ResponseEntity<String> handleUsernameNotFoundException(UsernameNotFoundException ue){
         return new ResponseEntity<>(ue.getMessage(),HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(UnauthorizeException.class)
+    public ResponseEntity<String> handleUnauthorizeException(UnauthorizeException ua){
+        return new ResponseEntity<>(ua.getMessage(),HttpStatus.UNAUTHORIZED);
     }
 
 }
