@@ -12,7 +12,7 @@ public class User {
 
     @Id
     @GeneratedValue(strategy=GenerationType.AUTO)
-    private Long userId;
+    private Long  id;
     @Column(unique = true)
     private String email;
     private String password;
@@ -24,7 +24,7 @@ public class User {
     }
     
     public User(Long userId, String email, String password, String username, String mobileNumber, String userRole) {
-        this.userId = userId;
+        this.id = userId;
         this.email = email;
         this.password = password;
         this.username = username;
@@ -33,11 +33,11 @@ public class User {
     }
 
     public Long getUserId() {
-        return userId;
+        return id;
     }
 
     public void setUserId(Long userId) {
-        this.userId = userId;
+        this.id = userId;
     }
 
     public String getEmail() {
