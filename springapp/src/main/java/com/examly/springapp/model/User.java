@@ -27,7 +27,7 @@ public class User {
     private String username;
     private String mobileNumber;
     private String userRole;
-    @OneToMany(mappedBy = "bookRentalRequest", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<BookRentalRequest> bookRentalRequests = new ArrayList<>();
 
