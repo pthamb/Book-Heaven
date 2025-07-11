@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.examly.springapp.exceptions.DuplicateBookException;
 import com.examly.springapp.model.BookRentalRequest;
+import com.examly.springapp.model.User;
 import com.examly.springapp.repository.BookRentalRequestRepo;
 import com.examly.springapp.repository.UserRepo;
 
@@ -28,8 +29,8 @@ public class BookRentalRequestServiceImpl implements BookRentalRequestService {
 
     @Override
     public List<BookRentalRequest> getBookRentalRequestsByUserId(Long userId) {
-        // return userRepo.findById(userId);
-        return null;
+        User u = userRepo.findById(userId).get();
+        return u.getBookRentalRequests();
     }
 
     @Override
@@ -40,9 +41,9 @@ public class BookRentalRequestServiceImpl implements BookRentalRequestService {
     @Override
     public BookRentalRequest addBookRentalRequest(BookRentalRequest request) throws DuplicateBookException {
 
-        // if (bookRentalRequestRepo.existsByUserIdAndBookId(request.getUser().getUserId(), request.getBook().getBookId())) {
-        //     throw new DuplicateBookException("Request already exists for the same book by the user.");
-        // }
+        if (bookRentalRequestRepo.existsByUserIdAndBookId(request.getUser().getUserId(), request.getBook().getBookId())) {
+            throw new DuplicateBookException("Request already exists for the same book by the user.");
+        }
         return bookRentalRequestRepo.save(request);
 
     }
