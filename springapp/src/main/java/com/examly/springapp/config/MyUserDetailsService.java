@@ -9,10 +9,11 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Component;
 
 import com.examly.springapp.model.User;
 import com.examly.springapp.repository.UserRepo;
-
+@Component
 public class MyUserDetailsService implements UserDetailsService {
     @Autowired
     private UserRepo userRepo;
