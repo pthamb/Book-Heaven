@@ -13,6 +13,7 @@ public class User {
     @Id
     @GeneratedValue(strategy=GenerationType.AUTO)
     private Long  id;
+    // private Long userId;
     @Column(unique = true)
     private String email;
     private String password;

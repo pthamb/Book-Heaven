@@ -16,6 +16,7 @@ import jakarta.persistence.OneToMany;
 public class Book {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    // private Long bookId
     private long id;
     private String title;
     private String author;
