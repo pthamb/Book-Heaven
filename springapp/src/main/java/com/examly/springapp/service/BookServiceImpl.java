@@ -25,19 +25,19 @@ public class BookServiceImpl implements BookService {
     @Override
     public Book addBook(Book book){
 
-        List<Book> books = bRepo.findAll();
-        for(Book bo : books){
-            if(book.getTitle().equals(bo.getTitle())){
-                throw new DuplicateBookException("Book with name already"+book.getTitle()+" already exists!");
-            }
-        }
+        // List<Book> books = bRepo.findAll();
+        // for(Book bo : books){
+        //     if(book.getTitle().equals(bo.getTitle())){
+        //         throw new DuplicateBookException("Book with name already"+book.getTitle()+" already exists!");
+        //     }
+        // }
 
         return bRepo.save(book);
         
     }
 
     @Override
-    public Optional<Book> getBookById(Long bookId){
+    public Optional<Book> getBookById(Long bookId) throws BookException {
 
         Optional<Book> b = bRepo.findById(bookId);
 
@@ -76,7 +76,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public Book deleteBook(long bookId){
+    public Book deleteBook(long bookId) throws DuplicateBookException {
         Book b = bRepo.findById(bookId).get();
         // List<BookRentalRequest> rentedBook = bookRentalService.findAll();
         // for(BookRentalRequest br: rentedBook){

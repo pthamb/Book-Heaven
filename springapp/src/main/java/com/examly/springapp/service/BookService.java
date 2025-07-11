@@ -9,9 +9,9 @@ import com.examly.springapp.model.Book;
 
 public interface BookService {
 
-    public abstract Book addBook(Book book) ;
-    public abstract Optional<Book> getBookById(Long bookId) ;
+    public abstract Book addBook(Book book);
+    public abstract Optional<Book> getBookById(Long bookId) throws BookException;
     public abstract List<Book> getAllBooks();
     public abstract Book updateBook(Long bookId, Book updatedBook);
-    public abstract Book deleteBook(long bookId);
+    public abstract Book deleteBook(long bookId) throws DuplicateBookException;
 }
