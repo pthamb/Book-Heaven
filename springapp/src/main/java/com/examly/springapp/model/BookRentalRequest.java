@@ -26,7 +26,8 @@ public class BookRentalRequest {
 
     @ManyToOne
     // @JoinColumn(name = "bookId") 
-    @JoinColumn(name = "id") 
+    @JoinColumn(name = "bookId", referencedColumnName = "id") 
+
     @JsonBackReference
     private Book book;
 
