@@ -19,12 +19,14 @@ public class BookRentalRequest {
     Long rentalId;
 
     @ManyToOne
-    @JoinColumn(name = "userId")
+    // @JoinColumn(name = "userId")
+    @JoinColumn(name="id")
     @JsonBackReference
     private User user;
 
     @ManyToOne
-    @JoinColumn(name = "bookId")  
+    // @JoinColumn(name = "bookId") 
+    @JoinColumn(name = "id") 
     @JsonBackReference
     private Book book;
 
