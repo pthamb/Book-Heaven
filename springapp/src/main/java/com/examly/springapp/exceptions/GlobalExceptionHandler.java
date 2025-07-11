@@ -23,4 +23,9 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(db.getMessage(), HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(UsernameNotFoundException.class)
+    public ResponseEntity<String> handleUsernameNotFoundException(UsernameNotFoundException ue){
+        return new ResponseEntity<>(ue.getMessage(),HttpStatus.NOT_FOUND);
+    }
+
 }
