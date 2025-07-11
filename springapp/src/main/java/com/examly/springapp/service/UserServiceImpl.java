@@ -9,6 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.examly.springapp.config.JwtUtils;
+import com.examly.springapp.exceptions.UnauthorizeException;
 import com.examly.springapp.model.User;
 import com.examly.springapp.repository.UserRepo;
 
@@ -28,16 +29,16 @@ public class UserServiceImpl implements UserService {
     private JwtUtils jwtUtils;
 
     @Override
-    public User createUser(User user) throws Exception {
+    public User createUser(User user){
          if (userRepo.existsByEmail(user.getEmail())) {
-             throw new Exception("User with email " + user.getEmail() + " already Exists");
+             throw new UnauthorizeException("User with email " + user.getEmail() + " already Exists");
          }
          user.setPassword(passwordEncoder.encode(user.getPassword()));
          return userRepo.save(user);
     }
 
     @Override
-    public String loginUser(User user) throws Exception {
+    public String loginUser(User user){
         Authentication authentication = authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(user.getEmail(),user.getPassword()));
         if(authentication.isAuthenticated()){
@@ -45,7 +46,7 @@ public class UserServiceImpl implements UserService {
             return jwtUtils.generateToken(userDetails);
         }
         else{
-            throw new Exception("Invalid Email and Password");
+            throw new UnauthorizeException("Invalid Email and Password");
         }
     }
 

@@ -1,11 +1,18 @@
 package com.examly.springapp.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.annotation.Generated;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class User {
@@ -20,6 +27,9 @@ public class User {
     private String username;
     private String mobileNumber;
     private String userRole;
+    @OneToMany(mappedBy = "bookRentalRequest", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<BookRentalRequest> bookRentalRequests = new ArrayList<>();
 
     public User() {
     }
@@ -33,12 +43,24 @@ public class User {
         this.userRole = userRole;
     }
 
+    public User(List<BookRentalRequest> bookRentalRequests) {
+        this.bookRentalRequests = bookRentalRequests;
+    }
+
     public Long getUserId() {
         return id;
     }
 
     public void setUserId(Long userId) {
         this.id = userId;
+    }
+
+    public List<BookRentalRequest> getBookRentalRequests() {
+        return bookRentalRequests;
+    }
+
+    public void setBookRentalRequests(List<BookRentalRequest> bookRentalRequests) {
+        this.bookRentalRequests = bookRentalRequests;
     }
 
     public String getEmail() {
