@@ -3,12 +3,14 @@ package com.examly.springapp.config;
 import java.util.Date;
 
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 
+@Component
 public class JwtUtils {
-    private final String jwtSecret = "SECRET_KEY";
+    private final String jwtSecret = "bookHeavensecretkey2025";
     private final int jwtExpirationMs = 86400000;
 
     public String generateToken(UserDetails userDetails) {

@@ -21,14 +21,13 @@ public class BookRentalRequest {
     @ManyToOne
     // @JoinColumn(name = "userId")
     @JoinColumn(name="id")
-    @JsonBackReference
+    @JsonBackReference(value = "user-rental")
     private User user;
 
     @ManyToOne
     // @JoinColumn(name = "bookId") 
     @JoinColumn(name = "bookId", referencedColumnName = "id") 
-
-    @JsonBackReference
+    @JsonBackReference(value = "book-rental")
     private Book book;
 
     private LocalDate requestDate;
