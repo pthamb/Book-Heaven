@@ -66,8 +66,8 @@ public class SecurityConfig {
                 */
 
                 // 
-                .requestMatchers(HttpMethod.POST,"/api/register").permitAll()  
-                .requestMatchers(HttpMethod.POST,"/api/login").permitAll() 
+                .requestMatchers("/api/register", "/api/login").permitAll()  
+                // .requestMatchers("/api/login").permitAll() 
                 
                 /*
                  * GET endpoints for auto-evaluation (as per document requirements)
