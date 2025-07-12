@@ -29,7 +29,7 @@ public class Book {
     private String coverImage;
 
     @OneToMany(mappedBy = "book" , cascade = CascadeType.ALL)
-    @JsonManagedReference
+    @JsonManagedReference(value = "book-rental")
     private List<BookRentalRequest> bookRentalRequest;
 
     public Book() {
