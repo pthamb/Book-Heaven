@@ -55,10 +55,11 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> loginUser(@RequestBody User user){
-        String token = userService.loginUser(user);
-        if(token!=null){
-            return new ResponseEntity<>(token, HttpStatus.CREATED);
+    public ResponseEntity<?> loginUser(@RequestBody User user){
+        LoginDTO loginDTO = userService.loginUser(user);
+        
+        if(loginDTO!=null){
+            return new ResponseEntity<>(loginDTO, HttpStatus.CREATED);
         }else{
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
