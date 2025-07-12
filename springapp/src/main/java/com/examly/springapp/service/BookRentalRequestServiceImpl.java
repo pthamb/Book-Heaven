@@ -54,10 +54,10 @@ public class BookRentalRequestServiceImpl implements BookRentalRequestService {
         BookRentalRequest oldRequest = null;
         if(optional.isPresent()){
             oldRequest = optional.get();
-            oldRequest.setRequestDate(request.getRequestDate());
-            oldRequest.setReturnDate(request.getReturnDate());
+            // oldRequest.setRequestDate(request.getRequestDate());
+            // oldRequest.setReturnDate(request.getReturnDate());
             oldRequest.setStatus(request.getStatus());
-            oldRequest.setComments(request.getComments());
+            // oldRequest.setComments(request.getComments());
 
             bookRentalRequestRepo.save(oldRequest);
         }
