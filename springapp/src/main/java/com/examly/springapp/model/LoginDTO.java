@@ -3,14 +3,17 @@ package com.examly.springapp.model;
 public class LoginDTO {
 
     private String email;
-    private String password;
+    // private String password;
+    private String userRole;
+    private String token;
 
     public LoginDTO() {
     }
 
-    public LoginDTO(String email, String password) {
+    public LoginDTO(String token,String email, String userRole) {
+        this.token=token;
         this.email = email;
-        this.password = password;
+        this.userRole = userRole;
     }
 
     public String getEmail() {
@@ -21,13 +24,24 @@ public class LoginDTO {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
+    public String getUserRole() {
+        return userRole;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setUserRole(String userRole) {
+        this.userRole = userRole;
     }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+    
+
+    
     
 
 }
