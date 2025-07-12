@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.examly.springapp.model.Feedback;
+import com.examly.springapp.model.User;
 import com.examly.springapp.repository.FeedbackRepo;
 import com.examly.springapp.repository.UserRepo;
 
@@ -48,8 +49,10 @@ public class FeedbackServiceImpl implements FeedbackService {
 
     @Override
     public List<Feedback> getFeedbacksByUserId(Long userId) {
+        User u = userRepo.findById(userId).get();
+        return u.getFeedback();
         // return userRepo.findAll();
-        return null;
+        // return null;
     }
 
 }

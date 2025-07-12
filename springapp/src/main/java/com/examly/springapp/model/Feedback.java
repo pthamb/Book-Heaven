@@ -24,8 +24,8 @@ public class Feedback {
 
     @ManyToOne
     // @JoinColumn(name = "userId", nullable = false)
-    @JoinColumn(name = "id", nullable = false)
-    @JsonBackReference
+    @JoinColumn(name = "user_id", nullable = false, referencedColumnName = "id")
+    @JsonBackReference(value = "user-feedback")
     private User user;
 
     public Feedback() {

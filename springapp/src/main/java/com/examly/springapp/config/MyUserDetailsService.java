@@ -25,8 +25,8 @@ public class MyUserDetailsService implements UserDetailsService {
             throw new UsernameNotFoundException("Invalid email");
         }
 
-        List<GrantedAuthority> auths= new ArrayList<>();
-        auths.add(new SimpleGrantedAuthority(user.getUserRole()));
+        // List<GrantedAuthority> auths= new ArrayList<>();
+        // auths.add(new SimpleGrantedAuthority(user.getUserRole()));
 
         return new UserPrinciple(user);
     }
