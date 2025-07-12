@@ -35,7 +35,7 @@ public class BookRentalRequestController {
     } 
 
 
-    @PostMapping("/api/bookrentalrequest ")
+    @PostMapping("/api/bookrentalrequest")
     public ResponseEntity<?> addRentalRequest(@RequestBody BookRentalRequest request){
        
             BookRentalRequest bookRequest = bookrentalservice.addBookRentalRequest(request);

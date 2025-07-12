@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import com.examly.springapp.config.JwtUtils;
 import com.examly.springapp.exceptions.UnauthorizeException;
+import com.examly.springapp.model.LoginDTO;
 import com.examly.springapp.model.User;
 import com.examly.springapp.repository.UserRepo;
 
@@ -38,12 +39,17 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public String loginUser(User user){
+    public LoginDTO loginUser(User user){
         Authentication authentication = authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(user.getEmail(),user.getPassword()));
         if(authentication.isAuthenticated()){
             UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-            return jwtUtils.generateToken(userDetails);
+            // return jwtUtils.generateToken(userDetails);
+            String token = jwtUtils.generateToken(userDetails);
+
+            User loggedinUser = userRepo.findByEmail(user.getEmail());
+
+            return new LoginDTO(token, loggedinUser.getEmail(), loggedinUser.getUserRole());
         }
         else{
             throw new UnauthorizeException("Invalid Email and Password");
