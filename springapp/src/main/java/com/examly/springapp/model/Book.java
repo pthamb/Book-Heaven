@@ -23,7 +23,7 @@ public class Book {
     private String genre;
     private String description;
     private double rentalFee;
-    private boolean isAvailable;
+    private boolean isAvailable;   //we need to take available in testing because of boolean
 
     @Lob
     private String coverImage;
