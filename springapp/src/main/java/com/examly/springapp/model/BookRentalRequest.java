@@ -3,6 +3,7 @@ package com.examly.springapp.model;
 import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Entity;
@@ -18,17 +19,32 @@ public class BookRentalRequest {
     @GeneratedValue(strategy = GenerationType.AUTO)
     Long rentalId;
 
+    // @ManyToOne
+    // // @JoinColumn(name = "userId")
+    // @JoinColumn(name="id")
+    // @JsonBackReference(value = "user-rental")
+    // private User user;
+
+    // @ManyToOne
+    // // @JoinColumn(name = "bookId") 
+    // @JoinColumn(name = "bookId", referencedColumnName = "id") 
+    // @JsonBackReference(value = "book-rental")
+    // private Book book;
+
+
+
     @ManyToOne
-    // @JoinColumn(name = "userId")
     @JoinColumn(name="id")
-    @JsonBackReference(value = "user-rental")
+    @JsonIgnoreProperties({"bookRentalRequests", "password", "email", "mobile", "role"}) // adjust fields to ignore sensitive info
     private User user;
 
     @ManyToOne
-    // @JoinColumn(name = "bookId") 
-    @JoinColumn(name = "bookId", referencedColumnName = "id") 
-    @JsonBackReference(value = "book-rental")
+    @JoinColumn(name = "bookId", referencedColumnName = "id")
+    @JsonIgnoreProperties({"bookRentalRequests"})
     private Book book;
+
+
+
 
     private LocalDate requestDate;
     private LocalDate returnDate;
