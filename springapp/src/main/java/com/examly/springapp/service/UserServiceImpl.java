@@ -1,5 +1,7 @@
 package com.examly.springapp.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -13,6 +15,8 @@ import com.examly.springapp.exceptions.UnauthorizeException;
 import com.examly.springapp.model.LoginDTO;
 import com.examly.springapp.model.User;
 import com.examly.springapp.repository.UserRepo;
+
+import jakarta.jws.soap.SOAPBinding.Use;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -54,6 +58,18 @@ public class UserServiceImpl implements UserService {
         else{
             throw new UnauthorizeException("Invalid Email and Password");
         }
+    }
+
+    @Override
+    public User getUserById(long userId) {
+       User u = userRepo.findById(userId).get();
+       return u;
+    }
+
+    @Override
+    public List<User> getAllUser() {
+        List<User> u = userRepo.findAll();
+        return u;
     }
 
 }
