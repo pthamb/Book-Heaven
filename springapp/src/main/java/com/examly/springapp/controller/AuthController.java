@@ -65,4 +65,24 @@ public class AuthController {
         }
 
     }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<?> getUserById(@PathVariable long userId){
+        User u = userService.getUserById(userId);
+        if(u!= null){
+            return new ResponseEntity<>(u, HttpStatus.OK);
+        }else{
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @GetMapping("/user")
+    public ResponseEntity<?> getAllUser(){
+        List<User> u = userService.getAllUser();
+        if(!u.isEmpty()){
+            return new ResponseEntity<>(u, HttpStatus.OK);
+        }else{
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
 }
