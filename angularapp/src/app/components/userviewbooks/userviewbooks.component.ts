@@ -10,19 +10,7 @@ import { BookService } from 'src/app/services/book.service';
 })
 export class UserviewbooksComponent implements OnInit {
 
-  viewBooks : Book[] = [
-  {
-    bookId: 1,
-    title: 'Angular Basics',
-    author: 'John Doe',
-    genre: 'Technology',
-    description: 'Learn the basics of Angular framework.',
-    rentalFee: 400,
-    isAvailable: true,
-    coverImage: 'https://images.unsplash.com/photo-1604866830893-c13cafa515d5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Ym9va3N8ZW58MHx8MHx8fDA%3D'
-  }
-      
-  ];
+  viewBooks : Book[] = [];
   filteredBooks : Book[] = [];
   selectedBookCover: string | null = null;
   searchText : string = '';
@@ -56,7 +44,7 @@ export class UserviewbooksComponent implements OnInit {
     //   book.isAvailable = false;
     //   alert(`You have rented "${book.title}"`);
     // }
-    if(book.isAvailable){
+    if(book.available){
       this.rt.navigate(['/useraddrequest'], { state: { book } });
     }
 

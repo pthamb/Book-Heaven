@@ -54,7 +54,7 @@ export class LoginComponent implements OnInit {
           if (res.userRole === 'ADMIN') {
             this.router.navigate(['/adminnav']);
           } else if (res.userRole === 'USER') {
-            this.router.navigate(['/usernav']);
+            this.router.navigate(['/userviewbooks']);
           }
         }
       },

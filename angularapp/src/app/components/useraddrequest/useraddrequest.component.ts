@@ -43,7 +43,7 @@ export class UseraddrequestComponent implements OnInit {
       this.rentalRequest.returnDate = form.value.returnDate;
       this.rentalRequest.comments = form.value.comments
 
-      this.book.isAvailable = false;
+      this.book.available = false;
       this.showSuccessModal = true;
     }
   }

@@ -73,7 +73,7 @@ export class UserviewappliedrequestComponent implements OnInit {
     if (this.confirmDeleteIndex !== null) {
       const deletedRequest = this.requests[this.confirmDeleteIndex];
       if (deletedRequest.bookId === this.book.bookId) {
-        this.book.isAvailable = true;
+        this.book.available = true;
       }
       this.requests.splice(this.confirmDeleteIndex, 1);
       this.filteredRequests = [...this.requests];

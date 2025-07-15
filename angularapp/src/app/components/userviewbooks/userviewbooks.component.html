@@ -23,10 +23,10 @@
           <td>{{ book.genre }}</td>
           <td>₹{{ book.rentalFee }}</td>
           <td>{{ book.description }}</td>
-          <td>{{ book.isAvailable ? 'Available' : 'Not Available' }}</td>
+          <td>{{ book.available ? 'Available' : 'Not Available' }}</td>
           <td>
-            <button [disabled]="!book.isAvailable" (click)="rentBook(book)">
-              {{ book.isAvailable ? 'Rent' : 'Rented' }}
+            <button [disabled]="!book.available" (click)="rentBook(book)">
+              {{ book.available ? 'Rent' : 'Rented' }}
             </button>
             <button (click)="showCoverImage(book)">Show Cover Image</button>
           </td>
