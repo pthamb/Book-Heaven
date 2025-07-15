@@ -2,6 +2,7 @@ package com.examly.springapp.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
@@ -29,7 +30,8 @@ public class Book {
     private String coverImage;
 
     @OneToMany(mappedBy = "book" , cascade = CascadeType.ALL)
-    @JsonManagedReference(value = "book-rental")
+    // @JsonManagedReference(value = "book-rental")
+    @JsonIgnoreProperties("book")
     private List<BookRentalRequest> bookRentalRequest;
 
     public Book() {
