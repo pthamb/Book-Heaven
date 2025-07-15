@@ -3,6 +3,7 @@ package com.examly.springapp.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.annotation.Generated;
@@ -28,7 +29,8 @@ public class User {
     private String mobileNumber;
     private String userRole;
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    @JsonManagedReference(value = "user-rental")
+    // @JsonManagedReference(value = "user-rental")
+    @JsonIgnoreProperties("user")
     private List<BookRentalRequest> bookRentalRequests = new ArrayList<>();
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)

@@ -1,1 +1,55 @@
-<p>adminviewappliedrequest works!</p>
+<div class="container">
+  <h2>Rental Requests</h2>
+
+  <!-- Filters -->
+  <div class="filters mb-3">
+    <input
+      type="text"
+      [(ngModel)]="searchTitle"
+      placeholder="Search by Book Title"
+      (input)="onSearch()"
+      class="form-control mb-2"
+    />
+
+    <select
+      [(ngModel)]="selectedStatus"
+      (change)="onStatusChange()"
+      class="form-select mb-2"
+    >
+      <option value="">All Status</option>
+      <option value="Pending">Pending</option>
+      <option value="Approved">Approved</option>
+      <option value="Rejected">Rejected</option>
+    </select>
+
+    <button class="btn btn-secondary" (click)="clearFilters()">Clear Filters</button>
+  </div>
+
+  <!-- Rental Requests Table -->
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Rental ID</th>
+        <th>User Name</th>
+        <th>Book Title</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Request Date</th>
+        <th>Return Date</th>
+        <th>Comments</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let req of filteredRequests">
+        <td>{{ req.rentalId }}</td>
+        <td>{{ req.user?.username }}</td>
+        <td>{{ req.book?.title }}</td>
+        <td>{{ req.book?.author }}</td>
+        <td>{{ req.status }}</td>
+        <td>{{ req.requestDate | date }}</td>
+        <td>{{ req.returnDate | date }}</td>
+        <td>{{ req.comments }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
