@@ -1,1 +1,54 @@
-<p>userviewbooks works!</p>
+<div class="container">
+    <h2>Available Books</h2>
+    <input type="text" [(ngModel)]="searchText" (input)="searchBooks()" placeholder="Search by Title, Author, or Genre..." />
+  
+    <table>
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Genre</th>
+          <th>Rental Fee</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="filteredBooks.length > 0; else noRecords">
+        <tr *ngFor="let book of filteredBooks; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.genre }}</td>
+          <td>₹{{ book.rentalFee }}</td>
+          <td>{{ book.description }}</td>
+          <td>{{ book.isAvailable ? 'Available' : 'Not Available' }}</td>
+          <td>
+            <button [disabled]="!book.isAvailable" (click)="rentBook(book)">
+              {{ book.isAvailable ? 'Rent' : 'Rented' }}
+            </button>
+            <button (click)="showCoverImage(book)">Show Cover Image</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <ng-template #noRecords>
+      <tr>
+        <td colspan="8">Oops! No records found</td>
+      </tr>
+    </ng-template>
+  
+
+    <div class="modal" *ngIf="selectedBookCover">
+      <div class="modal-content">
+        <span class="close" (click)="closeModal()">&times;</span>
+        <img [src]="selectedBookCover" alt="Book Cover" />
+      </div>
+    </div>
+  </div>
+
+  
+  
+

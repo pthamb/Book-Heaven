@@ -17,9 +17,7 @@ export class BookService {
     });
   }
 
-
-
-  baseUrl:string='';
+  baseUrl:string='https://ide-ccdbcebbaefbedfceedcdaacbaba.project.examly.io/proxy/8080/api';
 
   getAllBooks(): Observable<Book[]>{
     return this.http.get<Book[]>(`${this.baseUrl}/books`,{headers: this.createAuthHeaders()});

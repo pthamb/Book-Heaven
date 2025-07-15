@@ -8,7 +8,7 @@ import { BookRentalRequest } from '../models/book-rental-request.model';
 })
 export class BookrentalrequestService {
 
-  private baseUrl : String='';
+  private baseUrl : String='https://ide-ccdbcebbaefbedfceedcdaacbaba.project.examly.io/proxy/8080//api/bookrentalrequest';
 
   constructor(private http : HttpClient) { }
 
