@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { BookRentalRequest } from 'src/app/models/book-rental-request.model';
 import { Book } from 'src/app/models/book.model';
+import { BookrentalrequestService } from 'src/app/services/bookrentalrequest.service';
 
 @Component({
   selector: 'app-userviewappliedrequest',
@@ -26,7 +27,7 @@ export class UserviewappliedrequestComponent implements OnInit {
   confirmDeleteIndex: number | null = null;
 
 
-  constructor(private rt: Router) {
+  constructor(private rt: Router , private bookrentalrequest: BookrentalrequestService) {
     const nav = this.rt.getCurrentNavigation();
     this.rentalRequest = nav?.extras?.state?.['rentalRequest'];
     this.book = nav?.extras?.state?.['book'];
@@ -36,9 +37,6 @@ export class UserviewappliedrequestComponent implements OnInit {
       this.filteredRequests = [...this.requests];
     }
   }
-
-
-  // constructor() { }
 
   ngOnInit(): void {
   }
@@ -72,13 +70,27 @@ export class UserviewappliedrequestComponent implements OnInit {
   confirmDelete(): void {
     if (this.confirmDeleteIndex !== null) {
       const deletedRequest = this.requests[this.confirmDeleteIndex];
-      if (deletedRequest.bookId === this.book.bookId) {
-        this.book.available = true;
-      }
-      this.requests.splice(this.confirmDeleteIndex, 1);
-      this.filteredRequests = [...this.requests];
-      this.confirmDeleteIndex = null;
-      this.showDeleteConfirm = false;
+  
+      this.bookrentalrequest.deleteBookRentalRequest(deletedRequest.rentalId!).subscribe({
+        next: () => {
+          if (deletedRequest.book.bookId === this.book.bookId) {
+            this.book.available = true;
+          }
+  
+          this.requests.splice(this.confirmDeleteIndex!, 1);
+          this.filteredRequests = [...this.requests];
+          this.confirmDeleteIndex = null;
+          this.showDeleteConfirm = false;
+        },
+        error: (err) => {
+          console.error('Error deleting rental request:', err);
+          alert('Failed to delete the request. Please try again.');
+        }
+      });
     }
   }
 }
+
+
+
+
