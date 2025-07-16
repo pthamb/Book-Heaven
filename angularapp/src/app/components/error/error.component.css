@@ -1,0 +1,24 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: white;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  
+  .error-title {
+    color: red;
+    font-size: 3rem;
+    text-align: center;
+    margin-top: 20vh;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  
+  .error-message {
+    color: black;
+    font-size: 1.2rem;
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  
