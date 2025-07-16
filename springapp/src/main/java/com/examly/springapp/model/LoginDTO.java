@@ -2,18 +2,22 @@ package com.examly.springapp.model;
 
 public class LoginDTO {
 
+    private long userId;
     private String email;
     // private String password;
     private String userRole;
     private String token;
+    private String username;
 
     public LoginDTO() {
     }
 
-    public LoginDTO(String token,String email, String userRole) {
+    public LoginDTO(long userId, String token,String email, String userRole, String username) {
+        this.userId = userId;
         this.token=token;
         this.email = email;
         this.userRole = userRole;
+        this.username = username;
     }
 
     public String getEmail() {
@@ -39,6 +43,25 @@ public class LoginDTO {
     public void setToken(String token) {
         this.token = token;
     }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(long userId) {
+        this.userId = userId;
+    }
+    
+
+    
     
 
     

@@ -38,9 +38,4 @@ export class BookService {
     return this.http.delete<void>(`${this.baseUrl}/books/${bookId}`,{headers: this.createAuthHeaders()})
   }
 
-
-
-
-
-
 }

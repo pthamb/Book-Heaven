@@ -1,1 +1,33 @@
-<p>useraddrequest works!</p>
+<div class="container">
+    <h2>Book Rental Request Form</h2>
+    <form #rentalForm="ngForm" (ngSubmit)="submitForm(rentalForm)">
+      <div class="form-group">
+        <label for="returnDate">Return Date *</label>
+        <input type="date" id="returnDate" name="returnDate" ngModel required />
+        <div *ngIf="rentalForm.controls['returnDate']?.touched && rentalForm.controls['returnDate']?.invalid">
+          <small style="color:red;">Return date is required.</small>
+        </div>
+        
+      </div>
+  
+      <div class="form-group">
+        <label for="comments">Comments</label>
+        <textarea id="comments" name="comments" ngModel></textarea>
+      </div>
+  
+      <button type="submit" [disabled]="rentalForm.invalid">Submit</button>
+      <button type="button" (click)="goBack()">Back</button>
+    </form>
+  
+    
+    <div class="modal" *ngIf="showSuccessModal">
+      <div class="modal-content">
+        <span class="close" (click)="closeSuccessModal()">&times;</span>
+        <p>Successfully Submitted!</p>
+        <button (click)="redirectToAppliedRequests()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  
+  
