@@ -12,9 +12,12 @@ export class AdminviewbookComponent implements OnInit {
 
   constructor(private bookService:BookService,private rt:Router) { }
  books:Book[]=[];
- isAvailable:boolean=true;
+
  searchTitle:any='';
  filteredbooks=[];
+ searchGenre:any='';
+ selectedCoverImage='';
+ 
   ngOnInit(): void {
     this.getBooks();
   }
@@ -33,12 +36,14 @@ export class AdminviewbookComponent implements OnInit {
       this.getBooks();
     }
     else{
-   this.filteredbooks= this.books.filter(a => a.title.includes(this.searchTitle))
+   this.filteredbooks= this.books.filter(a => a.title.includes(this.searchTitle));
+   this.filteredbooks= this.books.filter(a => a.genre.includes(this.searchGenre));
+
     }
   }
 
-  available(){
-    this.isAvailable=!this.isAvailable;
+  available(id:Book){
+    id.isAvailable=!id.isAvailable;
   }
 
   deleteBook(id:number){
@@ -47,12 +52,12 @@ export class AdminviewbookComponent implements OnInit {
     })
   }
 
-  edit(id:number){
- this.rt.navigate(['/adminBook',id]);
+  edit(bookId:number){
+ this.rt.navigate(['/adminBook',bookId]);
   }
 
   showCover(book:Book){
-    alert('Cover Image::\n' + book.coverImage);
+    this.selectedCoverImage=book.coverImage;
   }
 
 }

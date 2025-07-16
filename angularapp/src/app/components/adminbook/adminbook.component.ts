@@ -17,7 +17,7 @@ export class AdminbookComponent implements OnInit {
     genre: ['',[Validators.required]],
     description: ['',[Validators.required]],
     rentalFee:['',[Validators.required]],
-    
+    available:true,
     coverImage:['',[Validators.required]]
   })
   }
@@ -25,30 +25,37 @@ export class AdminbookComponent implements OnInit {
   errorMessage='';
   valid:boolean=false;
   update:boolean=false;
+  updatevalid:boolean=false;
 
  bookForm:FormGroup
 
   ngOnInit(): void {
-   this.id=Number(this.activated.snapshot.paramMap.get('id'));
+   this.id=Number(this.activated.snapshot.paramMap.get('bookId'));
+   
    this.bookService.getBookById(this.id).subscribe((data) => {
-    this.bookForm.patchValue(data);
     this.update=true;
+    this.bookForm.patchValue(data);
+    
    })
+   
     
   }
-  id:number;
+  id:number=null;
+  
 
   addBook(){
     if(this.update){
       this.bookService.updateBook(this.id,this.bookForm.value).subscribe(() => {
-             this.rt.navigate['/viewBook']
+             
       })
+      this.updatevalid=true;
     }
-    if(this.bookForm.valid){
+    if(this.bookForm.valid && !this.update){
     this.bookService.addBook(this.bookForm.value).subscribe(()=>{
    
     })
     this.valid=true;
+
   }
   else{
     this.errorMessage=" *All Feilds are required";

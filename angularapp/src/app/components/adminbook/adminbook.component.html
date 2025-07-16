@@ -1,5 +1,7 @@
 <div class="container mt-5">
-    <h2 class="text-center mb-4">Create New Book</h2>
+
+    <h2 class="text-center mb-4">{{update?'Edit Book':'Create New Book'}}</h2>
+
   
     <form [formGroup]="bookForm" (ngSubmit)="addBook()">
       <div class="form-group mb-3">
@@ -37,18 +39,26 @@
       <div class="form-group mb-4">
         <label for="coverImage">Cover Image<strong style="color: red;">*</strong> </label><br>
         <input type="file" id="coverImage" class="form-control" formControlName="coverImage" /><br>
-        <small *ngIf="bookForm.get('coverImage')?.touched && bookForm.get('coverImage')?.invalid">*Cover Image is required.</small>
+        <small *ngIf="bookForm.get('coverImage')?.touched && bookForm.get('coverImage')?.invalid && !update">*Cover Image is required.</small>
       </div>
   
-      <div *ngIf="errorMessage" class="text-danger mb-3">{{ errorMessage }}</div>
+      <div *ngIf="errorMessage && !update" class="text-danger mb-3">{{ errorMessage }}</div>
   
-      <button type="submit" class="btn btn-primary w-100">Submit</button>
+      <button type="submit" class="btn btn-primary w-100">{{update?'Update Book':'Add Book'}}</button>
     </form>
   
     <div *ngIf="valid" class="popup mt-4 text-center">
       <div class="alert alert-success">
         Book Added Successfully!
-        <br />
+        <br>
+        <button class="btn btn-success mt-2" (click)="goToAdminView()">OK</button>
+      </div>
+    </div>
+
+    <div *ngIf="updatevalid" class="popup mt-4 text-center">
+      <div class="alert alert-success">
+        Book Updated Successfully!
+        <br>
         <button class="btn btn-success mt-2" (click)="goToAdminView()">OK</button>
       </div>
     </div>

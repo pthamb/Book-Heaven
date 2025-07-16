@@ -1,5 +1,16 @@
 <h1>Books</h1>
 <hr>
+<div class="filtersearch">
+    <label>Search by:</label>
+    <input [(ngModel)]="searchTitle" (change)="searchFilter()">
+
+</div>
+<!-- <div class="dropSearch">
+    <label>Genre:</label>
+    <select [(ngModel)]="searchGenre" (change)="searchFilter()">
+        <option *ngFor="let i of filteredbooks" >{{i.genre}}</option>
+    </select>
+</div> -->
 <table class="books">
     <thead class="head">
         <tr>
@@ -14,20 +25,28 @@
     </tr>
     </thead>
     <tbody class="body">
-        <tr *ngFor="let i of books">
+        <tr *ngFor="let i of filteredbooks">
             <td>{{i.bookId}}</td>
             <td>{{i.title}}</td>
             <td>{{i.author}}</td>
             <td>{{i.genre}}</td>
             <td>{{i.rentalFee}}</td>
             <td>{{i.description}}</td>
-            <td>{{isAvailable?'Available':'Unavailable'}}</td>
+            <td>{{i.isAvailable?'Unavailable':'Available'}}</td>
             <td><button class="edit" (click)="edit(i.bookId)">Edit</button>
                 <button class="delete" (click)="deleteBook(i.bookId)">Delete</button>
                 <button class="cover" (click)="showCover(i)">Show Cover Image</button>
-                <button class="avail" (click)="available()"></button>
+                <button class="avail" (click)="available(i)">{{i.isAvailable?'Make Available':'Make Unavailable'}}</button>
                 
             </td>
         </tr>
     </tbody>
 </table>
+
+
+<!-- Outside the table, add this to display the image -->
+<div class="cover-image-display" *ngIf="selectedCoverImage">
+  <h3>Cover Image</h3>
+  <img [src]="selectedCoverImage" alt="Book Cover">
+</div>
+
