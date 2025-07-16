@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { UserStoreService } from 'src/app/heplers/user-store.service';
 
 @Component({
   selector: 'app-home-page',
@@ -7,9 +8,16 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HomePageComponent implements OnInit {
 
-  constructor() { }
+  constructor(private userstoreservice:UserStoreService) { }
 
   ngOnInit(): void {
   }
+
+  value:boolean;
+
+ role:string= this.userstoreservice.authUser.userRole
+
+
+  
 
 }
