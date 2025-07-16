@@ -1,6 +1,9 @@
 export class Feedback {
     feedbackId?: number;
-    userId: number;
+    user:{
+        userId: number;
+        username: string;
+    };
     feedbackText: string;
     date: Date;
 }
