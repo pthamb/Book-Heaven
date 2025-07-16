@@ -16,10 +16,7 @@ export class BookService {
       'Authorization': `Bearer ${token}`
     });
   }
-
-
-
-  baseUrl:string='';
+ baseUrl:string='';
 
   getAllBooks(): Observable<Book[]>{
     return this.http.get<Book[]>(`${this.baseUrl}/books`,{headers: this.createAuthHeaders()});

@@ -3,6 +3,7 @@ package com.examly.springapp.model;
 import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Entity;
@@ -25,7 +26,8 @@ public class Feedback {
     @ManyToOne
     // @JoinColumn(name = "userId", nullable = false)
     @JoinColumn(name = "user_id", nullable = false, referencedColumnName = "id")
-    @JsonBackReference(value = "user-feedback")
+    // @JsonBackReference(value = "user-feedback")
+    @JsonIgnoreProperties({"bookRentalRequests", "password", "email", "mobile", "role"})
     private User user;
 
     public Feedback() {

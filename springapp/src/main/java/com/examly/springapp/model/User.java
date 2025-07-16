@@ -34,7 +34,8 @@ public class User {
     private List<BookRentalRequest> bookRentalRequests = new ArrayList<>();
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    @JsonManagedReference(value = "user-feedback")
+    // @JsonManagedReference(value = "user-feedback")
+    @JsonIgnoreProperties("user")
     private List<Feedback> feedback = new ArrayList<>();
 
     public User() {

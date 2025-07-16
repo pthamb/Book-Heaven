@@ -8,7 +8,7 @@ import { User } from '../models/user.model';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = "https://ide-ddabbdafacdeacdedfceedcdaacbaba.project.examly.io/proxy/8080/api";
+  private apiUrl = "";
 
   private userRoleSubject = new BehaviorSubject<string | null>(null);
   userRole$ = this.userRoleSubject.asObservable();
