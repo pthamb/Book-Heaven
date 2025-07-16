@@ -1,1 +1,26 @@
-<p>userviewfeedback works!</p>
+<div class="container">
+    <h2>My Feedback</h2>
+  
+    <div *ngIf="feedbacks.length > 0; else noFeedback">
+      <div class="feedback-card" *ngFor="let fb of feedbacks; let i = index">
+        <p><strong>Date:</strong> {{ fb.date | date:'mediumDate' }}</p>
+        <p><strong>Feedback:</strong> {{ fb.feedbackText }}</p>
+        <button (click)="deleteFeedback(i)">Delete</button>
+      </div>
+    </div>
+  
+    <ng-template #noFeedback>
+      <p>No feedbacks posted yet.</p>
+    </ng-template>
+  
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" *ngIf="showDeleteConfirm">
+      <div class="modal-content">
+        <span class="close" (click)="cancelDelete()">&times;</span>
+        <p>Are you sure you want to delete this feedback?</p>
+        <button (click)="confirmDelete()">Yes, Delete</button>
+        <button (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
+  </div>
+  

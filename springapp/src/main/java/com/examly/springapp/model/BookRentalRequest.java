@@ -40,7 +40,7 @@ public class BookRentalRequest {
 
     @ManyToOne
     @JoinColumn(name = "bookId", referencedColumnName = "id")
-    @JsonIgnoreProperties({"bookRentalRequests"})
+    @JsonIgnoreProperties({"bookRentalRequest"})
     private Book book;
 
 

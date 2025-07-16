@@ -94,7 +94,7 @@ public class BookRentalRequestController {
     public ResponseEntity<?> deleteRequest(@PathVariable long id){
         boolean f = bookrentalservice.deleteBookRentalRequest(id);
         if(f){
-            return ResponseEntity.status(200).body("Request with ID: "+id+" deleted successfully.");
+            return ResponseEntity.status(204).body("Request with ID: "+id+" deleted successfully.");
         }
         return ResponseEntity.status(404).body("Error");
     }

@@ -53,7 +53,7 @@ public class UserServiceImpl implements UserService {
 
             User loggedinUser = userRepo.findByEmail(user.getEmail());
 
-            return new LoginDTO(token, loggedinUser.getEmail(), loggedinUser.getUserRole());
+            return new LoginDTO(loggedinUser.getUserId(),token, loggedinUser.getEmail(), loggedinUser.getUserRole(), loggedinUser.getUsername());
         }
         else{
             throw new UnauthorizeException("Invalid Email and Password");
