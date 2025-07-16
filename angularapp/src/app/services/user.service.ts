@@ -8,7 +8,7 @@ import { User } from '../models/user.model';
 })
 export class UserService {
 
-  private apiUrl: string = ''; 
+  private apiUrl: string = 'https://ide-ebfbaaccbfefcafcdfceedcdaacbaba.project.examly.io/proxy/8080/api'; 
 
   constructor(private http: HttpClient) { }
 

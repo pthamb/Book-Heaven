@@ -1,1 +1,38 @@
-<p>adminviewfeedback works!</p>
+<div class="container">
+    <h2>Feedback Details</h2>
+  
+    <table *ngIf="feedbacks.length > 0" class="table table-bordered">
+      <thead>
+        <tr>
+          <th>S.No.</th>
+          <th>User Name</th>
+          <th>Feedback</th>
+          <th>Posted Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let fb of feedbacks; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ fb.user.username }}</td>
+          <td>{{ fb.feedbackText }}</td>
+          <td>{{ fb.date | date: 'dd/MM/yyyy' }}</td>
+          <td><button (click)="showUserProfile(fb.user.userId)">Show Profile</button></td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <p *ngIf="feedbacks.length === 0">No data found</p>
+  
+    <!-- User Profile Modal -->
+    <div class="modal" *ngIf="showModal">
+      <div class="modal-content">
+        <h3>User Details</h3>
+        <p>Email: {{ selectedUser?.email }}</p>
+        <p>Username: {{ selectedUser?.username }}</p>
+        <p>Mobile Number: {{ selectedUser?.mobileNumber }}</p>
+        <button class="btn btn-danger" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+  
