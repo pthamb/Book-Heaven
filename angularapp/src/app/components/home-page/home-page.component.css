@@ -1,0 +1,87 @@
+/* Homepage Container */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.homepage-container {
+  flex: 1; /* Takes up remaining space */
+  background-image: url('angularapp/src/assets/images/background.webp');
+  background-size: cover;
+  background-position: center;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  
+}
+
+  
+  /* Title Banner */
+  .title-banner {
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: 20px 40px;
+    border-radius: 50px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(5px);
+  }
+  
+  .title-banner h1 {
+    margin: 0;
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+  }
+  
+  /* Content Box */
+  .content-box {
+    background-color: rgba(255, 255, 255, 0.85); /* Increased opacity */
+    padding: 30px;
+    border-radius: 20px;
+    color: black;
+    max-width: 700px;
+    text-align: center;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Description Text */
+  .description {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+  }
+  
+  /* Wrapper to center contact section */
+  .center-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  /* Contact Section */
+
+.contact-section {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 1.5vh 4vw;
+  color: white;
+  text-align: center;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(to right, #3e1f00, #C4A484, #4B0082);
+}
+  
+.contact-section h2 {
+  font-size: 1.2rem; /* Slightly smaller heading */
+  margin-bottom: 8px;
+}
+  
+  .contact-section p {
+    font-size: 0.9rem; /* Slightly smaller text */
+    margin: 4px 0;
+  }
+  
+  
