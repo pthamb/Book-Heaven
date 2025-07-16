@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class FeedbackService {
 
-  baseUrl='';
+  baseUrl='https://ide-ebfbaaccbfefcafcdfceedcdaacbaba.project.examly.io/proxy/8080/api';
   constructor(private http:HttpClient) { }
 
   private createAuthHeaders():HttpHeaders{
