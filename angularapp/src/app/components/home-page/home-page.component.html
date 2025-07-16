@@ -1,4 +1,12 @@
 
+<!-- <div>{{Role()?<app-adminnav></app-adminnav>:<app-usernav></app-usernav>}}</div> -->
+<div *ngIf="role==='ADMIN'">
+<app-adminnav></app-adminnav>
+</div>
+
+<div *ngIf="role==='USER'">
+  <app-usernav></app-usernav>
+</div>
 
 <div class="homepage-container">
   
