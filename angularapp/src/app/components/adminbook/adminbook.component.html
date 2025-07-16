@@ -1,1 +1,66 @@
-<p>adminbook works!</p>
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">{{update?'Edit Book':'Create New Book'}}</h2>
+
+  
+    <form [formGroup]="bookForm" (ngSubmit)="addBook()">
+      <div class="form-group mb-3">
+        <label for="title">Book Title<strong style="color: red;">*</strong></label><br>
+        <input type="text" id="title" class="form-control" formControlName="title"/><br>
+        <small *ngIf="bookForm.get('title')?.touched && bookForm.get('title')?.invalid">*Title is required.</small>
+       
+
+      </div>
+  
+      <div class="form-group mb-3">
+        <label for="author">Author<strong style="color: red;">*</strong></label><br>
+        <input type="text" id="author" class="form-control" formControlName="author"/><br>
+        <small *ngIf="bookForm.get('author')?.touched && bookForm.get('author')?.invalid">*Author is required.</small>
+      </div>
+  
+      <div class="form-group mb-3">
+        <label for="genre">Genre<strong style="color: red;">*</strong></label><br>
+        <input type="text" id="genre" class="form-control" formControlName="genre" /><br>
+        <small *ngIf="bookForm.get('genre')?.touched && bookForm.get('genre')?.invalid">*Genre is required.</small>
+      </div>
+  
+      <div class="form-group mb-3">
+        <label for="description">Description<strong style="color: red;">*</strong></label><br>
+        <textarea id="description" class="form-control" formControlName="description"></textarea><br>
+        <small *ngIf="bookForm.get('description')?.touched && bookForm.get('description')?.invalid">*Description is required.</small>
+      </div>
+  
+      <div class="form-group mb-3">
+        <label for="rentalFee">Rental Fee<strong style="color: red;">*</strong></label><br>
+        <input type="number" id="rentalFee" class="form-control" formControlName="rentalFee" /><br>
+        <small *ngIf="bookForm.get('rentalFee')?.touched && bookForm.get('rentalFee')?.invalid">*Rental Fee is required.</small>
+      </div>
+  
+      <div class="form-group mb-4">
+        <label for="coverImage">Cover Image<strong style="color: red;">*</strong> </label><br>
+        <input type="file" id="coverImage" class="form-control" formControlName="coverImage" /><br>
+        <small *ngIf="bookForm.get('coverImage')?.touched && bookForm.get('coverImage')?.invalid && !update">*Cover Image is required.</small>
+      </div>
+  
+      <div *ngIf="errorMessage && !update" class="text-danger mb-3">{{ errorMessage }}</div>
+  
+      <button type="submit" class="btn btn-primary w-100">{{update?'Update Book':'Add Book'}}</button>
+    </form>
+  
+    <div *ngIf="valid" class="popup mt-4 text-center">
+      <div class="alert alert-success">
+        Book Added Successfully!
+        <br>
+        <button class="btn btn-success mt-2" (click)="goToAdminView()">OK</button>
+      </div>
+    </div>
+
+    <div *ngIf="updatevalid" class="popup mt-4 text-center">
+      <div class="alert alert-success">
+        Book Updated Successfully!
+        <br>
+        <button class="btn btn-success mt-2" (click)="goToAdminView()">OK</button>
+      </div>
+    </div>
+  </div>
+  

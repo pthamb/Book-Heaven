@@ -43,8 +43,8 @@ export class BookrentalrequestService {
     });
   }
 
-  updateBookRentalRequest(rentalId: number, request: BookRentalRequest): Observable<BookRentalRequest>{
-    return this.http.put<BookRentalRequest>(`${this.baseUrl}/${rentalId}` , request , {
+  updateBookRentalRequest(rentalId: number, status: string): Observable<BookRentalRequest>{
+    return this.http.put<BookRentalRequest>(`${this.baseUrl}/${rentalId}` , status , {
       headers: this.createAuthHeaders()
     });
   }
