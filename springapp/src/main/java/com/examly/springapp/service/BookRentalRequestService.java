@@ -10,6 +10,6 @@ public interface BookRentalRequestService {
     public abstract List<BookRentalRequest> getBookRentalRequestsByUserId(Long userId);
     public abstract Optional<BookRentalRequest>  getBookRentalRequestById(Long requestId);
     public abstract BookRentalRequest addBookRentalRequest(BookRentalRequest request);
-    public abstract BookRentalRequest updateBookRentalRequest(Long requestId, BookRentalRequest request);
+    public abstract BookRentalRequest updateBookRentalRequest(Long requestId, String status);
     public abstract boolean  deleteBookRentalRequest(Long requestId);
 }
