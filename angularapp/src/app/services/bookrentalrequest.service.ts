@@ -8,7 +8,7 @@ import { BookRentalRequest } from '../models/book-rental-request.model';
 })
 export class BookrentalrequestService {
 
-  private baseUrl : String='https://ide-ebfbaaccbfefcafcdfceedcdaacbaba.project.examly.io/proxy/8080/api';
+  private baseUrl : String='';
 
   constructor(private http : HttpClient) { }
 
@@ -43,8 +43,8 @@ export class BookrentalrequestService {
     });
   }
 
-  updateBookRentalRequest(rentalId: number, request: BookRentalRequest): Observable<BookRentalRequest>{
-    return this.http.put<BookRentalRequest>(`${this.baseUrl}/${rentalId}` , request , {
+  updateBookRentalRequest(rentalId: number, status: string): Observable<BookRentalRequest>{
+    return this.http.put<BookRentalRequest>(`${this.baseUrl}/${rentalId}` , status , {
       headers: this.createAuthHeaders()
     });
   }
