@@ -3,25 +3,13 @@
 
   <!-- Filters -->
   <div class="filters mb-3">
-    <input
-      type="text"
-      [(ngModel)]="searchTitle"
-      placeholder="Search by Book Title"
-      (input)="onSearch()"
-      class="form-control mb-2"
-    />
-
-    <select
-      [(ngModel)]="selectedStatus"
-      (change)="onStatusChange()"
-      class="form-select mb-2"
-    >
+    <input type="text" [(ngModel)]="searchTitle" placeholder="Search by Book Title" (input)="onSearch()" class="form-control mb-2" />
+    <select [(ngModel)]="selectedStatus" (change)="onStatusChange()" class="form-select mb-2">
       <option value="">All Status</option>
       <option value="Pending">Pending</option>
       <option value="Approved">Approved</option>
       <option value="Rejected">Rejected</option>
     </select>
-
     <button class="btn btn-secondary" (click)="clearFilters()">Clear Filters</button>
   </div>
 
@@ -29,27 +17,49 @@
   <table class="table table-striped">
     <thead>
       <tr>
-        <th>Rental ID</th>
-        <th>User Name</th>
+        <th>S.No.</th>
+        <th>Username</th>
         <th>Book Title</th>
         <th>Author</th>
+        <th>Submission Date</th>
         <th>Status</th>
-        <th>Request Date</th>
-        <th>Return Date</th>
-        <th>Comments</th>
+        <th>Action</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let req of filteredRequests">
-        <td>{{ req.rentalId }}</td>
+      <tr *ngFor="let req of filteredRequests; let i = index">
+        <td>{{ i + 1 }}</td>
         <td>{{ req.user?.username }}</td>
         <td>{{ req.book?.title }}</td>
         <td>{{ req.book?.author }}</td>
-        <td>{{ req.status }}</td>
-        <td>{{ req.requestDate | date }}</td>
         <td>{{ req.returnDate | date }}</td>
-        <td>{{ req.comments }}</td>
+        <td>{{ req.status }}</td>
+        <td>
+          <button class="btn btn-info btn-sm" (click)="openModal(req)">Show More</button>
+          <button *ngIf="req.status !== 'Approved'" class="btn btn-success btn-sm ms-1" (click)="updateStatus(req,'Approved')">Approve</button>
+          <button *ngIf="req.status !== 'Rejected'" class="btn btn-danger btn-sm ms-1" (click)="updateStatus(req,'Rejected')">Reject</button>
+        </td>
       </tr>
     </tbody>
   </table>
+
+  <!-- Modal -->
+  <div class="custom-modal" *ngIf="showModal">
+    <div class="custom-modal-content">
+      <div class="custom-modal-header">
+        <h5>Request Details</h5>
+        <button class="btn-close" (click)="closeModal()"></button>
+      </div>
+      <div class="custom-modal-body">
+        <p><strong>Username:</strong> {{ selectedRequest?.user?.username }}</p>
+        <p><strong>Book Title:</strong> {{ selectedRequest?.book?.title }}</p>
+        <p><strong>Author:</strong> {{ selectedRequest?.book?.author }}</p>
+        <p><strong>Genre:</strong> {{ selectedRequest?.book?.genre }}</p>
+        <p><strong>Request Date:</strong> {{ selectedRequest?.requestDate | date }}</p>
+        <p><strong>Return Date:</strong> {{ selectedRequest?.returnDate | date }}</p>
+        <p><strong>Status:</strong> {{ selectedRequest?.status }}</p>
+        <p><strong>Comments:</strong> {{ selectedRequest?.comments }}</p>
+      </div>
+    </div>
+  </div>
 </div>
