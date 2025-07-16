@@ -26,6 +26,7 @@ export class AdminbookComponent implements OnInit {
   valid:boolean=false;
   update:boolean=false;
   updatevalid:boolean=false;
+  prevImage;
 
  bookForm:FormGroup
 
@@ -35,7 +36,7 @@ export class AdminbookComponent implements OnInit {
    this.bookService.getBookById(this.id).subscribe((data) => {
     this.update=true;
     this.bookForm.patchValue(data);
-    
+     
    })
    
     
@@ -65,6 +66,21 @@ export class AdminbookComponent implements OnInit {
   goToAdminView(){
     this.rt.navigate['/viewBook']
   }
+
+  // onImage(event:any){
+  //   const file:File=event.target.files[0];
+
+  //   if(file){
+  //     const reader = new FileReader();
+
+  //     reader.onload = () => {this.prevImage= reader.result as string;
+  //                             this.bookForm.patchValue({
+  //                               coverImage:this.prevImage
+  //                             });
+  //                           };
+  //                           reader.readAsDataURL(file);
+  //   }
+  // }
 
  
 

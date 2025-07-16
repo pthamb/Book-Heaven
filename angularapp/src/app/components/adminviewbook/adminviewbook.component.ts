@@ -37,9 +37,13 @@ export class AdminviewbookComponent implements OnInit {
     }
     else{
    this.filteredbooks= this.books.filter(a => a.title.includes(this.searchTitle));
-   this.filteredbooks= this.books.filter(a => a.genre.includes(this.searchGenre));
+  
 
     }
+  }
+
+  dropFilter(){
+    this.filteredbooks= this.books.filter(a => a.genre.includes(this.searchGenre));
   }
 
   available(id:Book){

@@ -1,0 +1,189 @@
+/* Container for the entire signup component */
+.signup-container {
+    display: flex;
+    max-width: 800px;
+    margin: 40px auto;
+    background: #f7f9fc;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  /* Left side with the background image and title text */
+  .signup-container::before {
+    content: "BookHeaven";
+    flex: 1;
+    background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: #fff;
+    font-weight: 700;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+    user-select: none;
+  }
+  
+  /* To allow form to sit beside the image */
+  .signup-container > form {
+    flex: 1;
+    padding: 30px 40px;
+    background: white;
+    border-radius: 0 10px 10px 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Form heading styling */
+  .signup-container form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-family: 'Georgia', serif;
+    font-size: 1.8rem;
+    color: #333;
+  }
+  
+  /* Form group spacing */
+  .signup-container .form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Labels styling */
+  .signup-container label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #444;
+    user-select: none;
+  }
+  
+  /* Input and select fields common styling */
+  .signup-container input.form-control,
+  .signup-container select.form-control {
+    height: 36px;
+    padding: 6px 10px;
+    border: 1px solid #b8c1cc;
+    border-radius: 3px;
+    font-size: 0.9rem;
+    background-color: #e6f0ff; /* light pastel blue similar to screenshot */
+    color: #333;
+    transition: border-color 0.3s ease;
+    font-family: inherit;
+  }
+  
+  /* On focus, highlight the field with blue border */
+  .signup-container input.form-control:focus,
+  .signup-container select.form-control:focus {
+    border-color: #007bff;
+    outline: none;
+    background-color: #fff;
+  }
+  
+  /* Error message styling in red, smaller font */
+  .signup-container .error {
+    color: #d9534f;
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+  
+  /* Signup button styling */
+  .signup-container button.btn-primary {
+    width: 100%;
+    padding: 10px 0;
+    background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+    user-select: none;
+  }
+  
+  .signup-container button.btn-primary:hover {
+    background-color: #0056b3;
+  }
+  
+  /* Paragraph below form with login link */
+  .signup-container p {
+    text-align: center;
+    margin-top: 15px;
+    color: #555;
+    font-size: 0.9rem;
+  }
+  
+  /* Login link styling */
+  .signup-container p a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .signup-container p a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Modal popup container */
+  .popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050;
+  }
+  
+  /* Modal alert box */
+  .popup .alert {
+    background: white;
+    padding: 25px 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    text-align: center;
+    min-width: 300px;
+  }
+  
+  /* OK button inside modal */
+  .popup .btn-success {
+    background-color: #28a745;
+    border: none;
+    padding: 8px 25px;
+    font-size: 1rem;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    user-select: none;
+  }
+  
+  .popup .btn-success:hover {
+    background-color: #1e7e34;
+  }
+  
+  /* Additional utility class as per your HTML */
+  .mt-4 {
+    margin-top: 1.5rem !important;
+  }
+  
+  .text-center {
+    text-align: center !important;
+  }

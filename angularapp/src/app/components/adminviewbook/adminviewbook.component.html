@@ -5,12 +5,12 @@
     <input [(ngModel)]="searchTitle" (change)="searchFilter()">
 
 </div>
-<!-- <div class="dropSearch">
+<div class="dropSearch">
     <label>Genre:</label>
-    <select [(ngModel)]="searchGenre" (change)="searchFilter()">
-        <option *ngFor="let i of filteredbooks" >{{i.genre}}</option>
+    <select [(ngModel)]="searchGenre" (change)="dropFilter()">
+        <option *ngFor="let i of books" >{{i.genre}}</option>
     </select>
-</div> -->
+</div>
 <table class="books">
     <thead class="head">
         <tr>
