@@ -4,9 +4,10 @@
       <div class="form-group">
         <label for="returnDate">Return Date *</label>
         <input type="date" id="returnDate" name="returnDate" ngModel required />
-        <div *ngIf="rentalForm.returnDate.touched && rentalForm.controls.returnDate?.invalid">
+        <div *ngIf="rentalForm.controls['returnDate']?.touched && rentalForm.controls['returnDate']?.invalid">
           <small style="color:red;">Return date is required.</small>
         </div>
+        
       </div>
   
       <div class="form-group">

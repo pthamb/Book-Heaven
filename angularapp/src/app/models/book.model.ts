@@ -5,6 +5,6 @@ export interface Book {
     genre: string;
     description: string;
     rentalFee: number;
-    available: boolean;
+    isAvailable: boolean;
     coverImage: string;
 }
