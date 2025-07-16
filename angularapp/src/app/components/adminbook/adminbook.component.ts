@@ -64,7 +64,7 @@ export class AdminbookComponent implements OnInit {
   }
 
   goToAdminView(){
-    this.rt.navigate['/viewBook']
+    this.rt.navigate(['/adminViewBook'])
   }
 
   // onImage(event:any){
