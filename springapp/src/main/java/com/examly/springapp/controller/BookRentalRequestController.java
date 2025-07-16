@@ -1,6 +1,7 @@
 package com.examly.springapp.controller;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -64,9 +65,25 @@ public class BookRentalRequestController {
         return ResponseEntity.status(404).body("Failed");
     }
 
+    // @PutMapping("/api/bookrentalrequest/{id}")
+    // public ResponseEntity<?> updateRentalRequest(@PathVariable long id, 
+    // @RequestBody Map<String, String> body) {
+
+    // String status = body.get("status");
+    // BookRentalRequest updatedRequest = bookrentalservice.updateBookRentalRequest(id, status);
+
+    // if (updatedRequest != null) {
+    //     return ResponseEntity.ok(updatedRequest);
+    // } else {
+    //     return ResponseEntity.notFound().build();
+    // }
+       
+    // }
+
+
     @PutMapping("/api/bookrentalrequest/{id}")
-    public ResponseEntity<?> updateRentalRequest(@PathVariable long id, @RequestBody BookRentalRequest request){
-        BookRentalRequest rentalRequest = bookrentalservice.updateBookRentalRequest(id, request);
+    public ResponseEntity<?> updateRentalRequest(@PathVariable long id, @RequestBody String status){
+        BookRentalRequest rentalRequest = bookrentalservice.updateBookRentalRequest(id, status);
         if(rentalRequest!=null){
             return ResponseEntity.status(200).body(rentalRequest);
         }
