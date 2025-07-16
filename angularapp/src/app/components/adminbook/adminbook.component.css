@@ -1,0 +1,172 @@
+/* Basic reset and typography */
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    margin: 0;
+    color: #333;
+  }
+  
+  /* Container */
+  .container {
+    max-width: 440px;
+    margin: 2rem auto;
+    background: #fff;
+    padding: 1.25rem 1.5rem;
+    border-radius: 6px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  }
+  
+  /* Title */
+  h2 {
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #0d6efd;
+    text-align: center;
+  }
+  
+  /* Form-group compact spacing */
+  .form-group {
+    margin-bottom: 0.8rem;
+  }
+  
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+    color: #212529;
+  }
+  
+  label strong {
+    color: #dc3545;
+    font-weight: 700;
+    margin-left: 2px;
+  }
+  
+  /* Inputs & textarea */
+  input[type="text"],
+  input[type="number"],
+  input[type="file"],
+  textarea {
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.95rem;
+    border: 1.5px solid #ced4da;
+    border-radius: 5px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    font-family: inherit;
+    resize: vertical;
+  }
+  
+  input[type="file"] {
+    padding: 0.25rem 0.35rem;
+  }
+  
+  /* Focus style */
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  input[type="file"]:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+  }
+  
+  /* Small error text */
+  small {
+    display: block;
+    color: #dc3545;
+    font-weight: 600;
+    margin-top: 0.22rem;
+    font-size: 0.8rem;
+  }
+  
+  /* Submit button */
+  button[type="submit"] {
+    background-color: #0d6efd;
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    padding: 0.55rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  
+  button[type="submit"]:hover,
+  button[type="submit"]:focus {
+    background-color: #084cdf;
+    outline: none;
+  }
+  
+  /* Popup overlay */
+  .popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.35); /* translucent black overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1500;
+    padding: 1rem;
+  }
+  
+  /* Success alert inside the popup */
+  .alert {
+    background-color: #d1e7dd;
+    border: 1.5px solid #badbcc;
+    color: #0f5132;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(15, 81, 50, 0.2);
+    min-width: 280px;
+    max-width: 90vw;
+    text-align: center;
+  }
+  
+  /* OK button in popup */
+  .alert button.btn-success {
+    background-color: #198754;
+    border: none;
+    padding: 0.45rem 1.2rem;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    margin-top: 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .alert button.btn-success:hover,
+  .alert button.btn-success:focus {
+    background-color: #146c43;
+    outline: none;
+  }
+  
+  /* Responsive for smaller screens */
+  @media (max-width: 600px) {
+    .container {
+      margin: 1.5rem 1rem;
+      padding: 1rem 1rem;
+    }
+  
+    h2 {
+      font-size: 1.3rem;
+    }
+  
+    button[type="submit"] {
+      font-size: 0.95rem;
+    }
+  }
