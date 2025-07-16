@@ -8,8 +8,8 @@ book:{
     bookId:number;
     title:string;
     author:string;
+    isAvailable:boolean;
 };
-// bookId: number; 
 requestDate: string; 
 returnDate: string;
 status: string; // Status of the request (e.g., Pending, Approved, Returned)

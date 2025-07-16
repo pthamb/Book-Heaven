@@ -16,20 +16,7 @@ import { UserviewbooksComponent } from './components/userviewbooks/userviewbooks
 const routes: Routes = [
   {path:'login',component:LoginComponent},
   {path:'register',component:SignupComponent},
-  {path:'bookrentalrequest', component:AdminviewappliedrequestComponent},
-  {path:'adminBook/:bookId',component:AdminbookComponent},
-  {path:'home',component:HomePageComponent},
-  {path:'adminBook',component:AdminbookComponent},
-  {path:'adminViewBook',component:AdminviewbookComponent},
-  {path:'adminfeedback',component:AdminviewfeedbackComponent},
-  {path:'useraddFeedback',component:UseraddfeedbackComponent},
-  {path:'useraddrequest',component:UseraddfeedbackComponent},
-  {path:'userviewApplied',component:UserviewappliedrequestComponent},
-  {path:'userviewBook',component:UserviewbooksComponent},
-  {path:'userviewFeedback',component:UserviewfeedbackComponent},
-  {path:'**',component:ErrorComponent},
-
-
+  {path:'bookrentalrequest', component:AdminviewappliedrequestComponent}
 ];
 
 @NgModule({
