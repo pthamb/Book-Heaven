@@ -28,6 +28,9 @@ public class Book {
     private boolean isAvailable;   //we need to take available in testing because of boolean
 
     @Lob
+    
+@Column(columnDefinition = "LONGTEXT")
+
     private String coverImage;
 
     @OneToMany(mappedBy = "book" , cascade = CascadeType.ALL)
