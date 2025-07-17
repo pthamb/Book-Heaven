@@ -149,7 +149,7 @@ export class UserviewbooksComponent implements OnInit {
   }
 
   showCoverImage(book: Book): void {
-    this.selectedBookCover = book.coverImage;
+    this.selectedBookCover =  'data:image/jpeg;base64,' + book.coverImage;
   }
 
   closeModal(): void {
