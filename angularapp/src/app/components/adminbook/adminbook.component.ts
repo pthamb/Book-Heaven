@@ -18,7 +18,7 @@ export class AdminbookComponent implements OnInit {
     description: ['',[Validators.required]],
     rentalFee:['',[Validators.required]],
     available:true,
-    coverImage:['',[Validators.required]]
+    coverImage:['']
   })
   }
 
@@ -44,43 +44,74 @@ export class AdminbookComponent implements OnInit {
   id:number=null;
   
 
-  addBook(){
+  // addBook(){
+    // if(this.update){
+    //   this.bookService.updateBook(this.id,this.bookForm.value).subscribe(() => {
+             
+    //   })
+    //   this.updatevalid=true;
+    // }
+  //   if(this.bookForm.valid && !this.update){
+  //   this.bookService.addBook(this.bookForm.value).subscribe(()=>{
+   
+  //   })
+  //   this.valid=true;
+
+  // }
+  // else{
+  //   this.errorMessage=" *All Feilds are required";
+  // }
+  // }
+
+  goToAdminView(){
+    this.rt.navigate(['/adminViewBook'])
+  }
+  coverImageFile: File | null = null;
+  
+onImage(event: any) {
+  const file: File = event.target.files[0];
+  if (file) {
+    this.coverImageFile = file;
+  }
+}
+
+addBook() {
+  if (this.bookForm.valid) {
+    const formData = new FormData();
+    formData.append('title', this.bookForm.get('title')?.value);
+    formData.append('author', this.bookForm.get('author')?.value);
+    formData.append('genre', this.bookForm.get('genre')?.value);
+    formData.append('description', this.bookForm.get('description')?.value);
+    formData.append('rentalFee', this.bookForm.get('rentalFee')?.value);
+    formData.append('available', this.bookForm.get('available')?.value);
+
+    if (this.coverImageFile) {
+      formData.append('image', this.coverImageFile);
+    }
+
+    // if (this.update) {
+    //   this.bookService.updateBookWithImage(this.id, formData).subscribe(() => {
+    //     this.updatevalid = true;
+    //   });
+    // }
     if(this.update){
       this.bookService.updateBook(this.id,this.bookForm.value).subscribe(() => {
              
       })
       this.updatevalid=true;
     }
-    if(this.bookForm.valid && !this.update){
-    this.bookService.addBook(this.bookForm.value).subscribe(()=>{
-   
-    })
-    this.valid=true;
-
+    
+    else{ 
+      this.bookService.addBookWithImage(formData).subscribe(() => {
+        this.valid = true;
+      });
+    }
+    
+  } else {
+    this.errorMessage = "*All Fields are required";
   }
-  else{
-    this.errorMessage=" *All Feilds are required";
-  }
-  }
+}
 
-  goToAdminView(){
-    this.rt.navigate(['/adminViewBook'])
-  }
-
-  // onImage(event:any){
-  //   const file:File=event.target.files[0];
-
-  //   if(file){
-  //     const reader = new FileReader();
-
-  //     reader.onload = () => {this.prevImage= reader.result as string;
-  //                             this.bookForm.patchValue({
-  //                               coverImage:this.prevImage
-  //                             });
-  //                           };
-  //                           reader.readAsDataURL(file);
-  //   }
-  // }
 
  
 
