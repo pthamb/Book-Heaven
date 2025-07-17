@@ -1,53 +1,75 @@
-.container {
-  max-width: 510px;
-  margin: 54px auto 0 auto;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.14);
-  padding: 36px 30px 32px 30px;
-  position: relative;
-  text-align: center;
-}
-
 h2 {
-  color: #27334b;
-  font-size: 1.43rem;
-  font-weight: 700;
-  margin-bottom: 32px;
-  margin-top: 0;
-  letter-spacing: 0.8px;
+  color: #3570b0;
+  text-align: center;
+  margin: 30px 0 25px 0;
+  font-weight: bold;
+  font-size: 2.5rem;
+  letter-spacing: 1px;
 }
 
-table {
+
+
+hr.blue-underline {
+  border: none;
+  height: 4px;
+  width: 100%;
+  background: #3570b0;
+  margin: 0 0 22px 0;
+  border-radius: 2px;
+}
+/* Container Styling */
+.container {
+  max-width: auto;
+  margin: 35px auto;
+  padding: 34px 32px 28px 32px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 28px rgba(30, 43, 67, 0.11), 0 2px 8px rgba(0,0,0,0.09);
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+
+
+/* Table Styles */
+.table {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
-  margin: 0 auto;
-  box-shadow: 0 1px 9px rgba(68,92,136,0.04);
+  background: #f9fafb;
+  margin-bottom: 28px;
+  box-shadow: 0 1.5px 6px rgba(32,47,64,0.06);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
-th, td {
-  padding: 13px 8px;
-  text-align: left;
-  font-size: 1.06rem;
-  border-bottom: 1px solid #e9eaf0;
+.table thead th {
+  background-color: #387dca;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 13px 10px;
+  border: none;
+  letter-spacing: 0.8px;
+}
+.table-bordered th,
+.table-bordered td {
+  border: 1.5px solid #dde5f1;
+}
+.table tbody td {
+  background: #fff;
+  font-size: 1rem;
+  color: #324055;
+  padding: 12px 8px;
+  font-weight: 500;
   vertical-align: middle;
 }
-
-th {
-  background-color: #276ade;
-  color: #fff;
-  font-weight: 600;
-  font-size: 1.06rem;
-  letter-spacing: 0.03em;
+.table tbody tr:nth-child(even) td {
+  background: #f4f8fd;
 }
-
-tr:nth-child(even) {
-  background: #f9fbfe;
+.table tbody tr:hover td {
+  background: #e7f1fa;
+  transition: background 0.17s;
 }
-
-tr:last-child td {
-  border-bottom: none;
+.table tbody td:last-child {
+  text-align: center;
 }
 
 .delete-btn {
