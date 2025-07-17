@@ -1,18 +1,26 @@
 <app-usernav></app-usernav>
 <div class="container">
-    <h2>My Feedback</h2>
-  
-    <div *ngIf="feedbacks.length > 0; else noFeedback">
-      <div class="feedback-card" *ngFor="let fb of feedbacks; let i = index">
-        <p><strong>Date:</strong> {{ fb.date | date:'mediumDate' }}</p>
-        <p><strong>Feedback:</strong> {{ fb.feedbackText }}</p>
-        <button (click)="deleteFeedback(i)">Delete</button>
-      </div>
-    </div>
-  
-    <ng-template #noFeedback>
-      <p>No feedbacks posted yet.</p>
-    </ng-template>
+  <h2>My Feedback</h2>
+  <hr class="blue-underline">
+
+  <table *ngIf="feedbacks.length > 0" class="table table-bordered">
+    <thead>
+      <tr>
+        <th>S.No.</th>
+        <th>Feedback</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fb of feedbacks; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ fb.feedbackText }}</td>
+        <td><button (click)="deleteFeedback(i)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="feedbacks.length === 0">No data found</p>
   
     <div class="modal" *ngIf="showDeleteConfirm">
       <div class="modal-content">
@@ -22,5 +30,82 @@
         <button (click)="cancelDelete()">Cancel</button>
       </div>
     </div>
-  </div>
+  </div> 
+   
+
+  <!-- 
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="container">
+
+
+
+
+
+
+
+
+
+    <h2>My Feedback</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Feedback</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>demo</td>
+          <td>
+            <button class="delete-btn" (click)="confirmDelete()">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>demo feedback</td>
+          <td>
+            <button class="delete-btn">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   
+    
+    <div class="modal" *ngIf="showDeleteConfirm" style="display: flex;">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <p>Are you sure you want to delete?</p>
+        <button class="confirm-btn">Yes, Delete</button>
+        <button class="cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div> -->

@@ -1,54 +1,54 @@
 <app-adminnav></app-adminnav>
+<div class="container">
+    <h2>Books</h2>
+    <hr class="blue-underline">
+    <div class="filtersearch">
+        <label>Search by:</label>
+        <input [(ngModel)]="searchTitle" (change)="searchFilter()">
 
-<h1>Books</h1>
-<hr>
-<div class="filtersearch">
-    <label>Search by:</label>
-    <input [(ngModel)]="searchTitle" (change)="searchFilter()">
-
-</div>
-<div class="dropSearch">
-    <label>Genre:</label>
-    <select [(ngModel)]="searchGenre" (change)="dropFilter()">
-        <option *ngFor="let i of books" >{{i.genre}}</option>
-    </select>
-</div>
-<table class="books">
-    <thead class="head">
-        <tr>
-        <th>S.No</th>
-        <th>Title</th>
-        <th>Author</th>
-        <th>Genre</th>
-        <th>Rental Fee</th>
-        <th>Description</th>
-        <th>Status</th>
-        <th>Action</th>
-    </tr>
-    </thead>
-    <tbody class="body">
-        <tr *ngFor="let i of filteredbooks">
-            <td>{{i.bookId}}</td>
-            <td>{{i.title}}</td>
-            <td>{{i.author}}</td>
-            <td>{{i.genre}}</td>
-            <td>{{i.rentalFee}}</td>
-            <td>{{i.description}}</td>
-            <td>{{i.available?'Available':'Unavailable'}}</td>
-            <td><button class="edit" (click)="edit(i.bookId)">Edit</button>
-                <button class="delete" (click)="deleteBook(i.bookId)">Delete</button>
-                <button class="cover" (click)="showCover(i)">Show Cover Image</button>
-                <button class="avail" (click)="available(i)">{{i.available?'Make Unavailable':'Make Available'}}</button>
-                
-            </td>
+    </div>
+    <div class="dropSearch">
+        <label>Genre:</label>
+        <select [(ngModel)]="searchGenre" (change)="dropFilter()">
+            <option *ngFor="let i of books" >{{i.genre}}</option>
+        </select>
+    </div>
+    <table class="books">
+        <thead class="head">
+            <tr>
+            <th>S.No</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Rental Fee</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Action</th>
         </tr>
-    </tbody>
-</table>
+        </thead>
+        <tbody class="body">
+            <tr *ngFor="let i of filteredbooks">
+                <td>{{i.bookId}}</td>
+                <td>{{i.title}}</td>
+                <td>{{i.author}}</td>
+                <td>{{i.genre}}</td>
+                <td>{{i.rentalFee}}</td>
+                <td>{{i.description}}</td>
+                <td>{{i.available?'Available':'Unavailable'}}</td>
+                <td><button class="edit" (click)="edit(i.bookId)">Edit</button>
+                    <button class="delete" (click)="deleteBook(i.bookId)">Delete</button>
+                    <button class="cover" (click)="showCover(i)">Show Cover Image</button>
+                    <button class="avail" (click)="available(i)">{{i.available?'Make Unavailable':'Make Available'}}</button>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
 
 
-<!-- Outside the table, add this to display the image -->
-<div class="cover-image-display" *ngIf="selectedCoverImage">
-  <h3>Cover Image</h3>
-  <img [src]="selectedCoverImage" alt="Book Cover"/>
+    <!-- Outside the table, add this to display the image -->
+    <div class="cover-image-display" *ngIf="selectedCoverImage && showModal">
+        <button class="btn-close" (click)="closeModal()">×</button>
+      <img [src]="selectedCoverImage" alt="Book Cover"/>
+    </div>
 </div>
-

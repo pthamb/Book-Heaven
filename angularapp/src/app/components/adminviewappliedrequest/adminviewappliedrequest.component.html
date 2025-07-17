@@ -1,7 +1,7 @@
 <app-adminnav></app-adminnav>
 <div class="container">
-  <h2>Rental Requests</h2>
-
+  <h2>Book Rental Requests for Approval</h2>
+  <hr class="blue-underline">
   <!-- Filters -->
   <div class="filters mb-3">
     <input type="text" [(ngModel)]="searchTitle" placeholder="Search by Book Title" (input)="onSearch()" class="form-control mb-2" />
@@ -48,8 +48,8 @@
   <div class="custom-modal" *ngIf="showModal">
     <div class="custom-modal-content">
       <div class="custom-modal-header">
-        <h5>Request Details</h5>
-        <button class="btn-close" (click)="closeModal()"></button>
+        <h5><strong>Request Details</strong></h5>
+        <span class="close-icon" (click)="closeModal()">×</span>
       </div>
       <div class="custom-modal-body">
         <p><strong>Username:</strong> {{ selectedRequest?.user?.username }}</p>
