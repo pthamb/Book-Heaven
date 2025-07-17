@@ -20,6 +20,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import jakarta.servlet.Filter;
 
@@ -75,7 +77,7 @@ public class SecurityConfig {
                 
                 .requestMatchers(HttpMethod.GET, "/api/books").permitAll()  
                 .requestMatchers(HttpMethod.GET, "/api/feedback").permitAll()  
-                .requestMatchers(HttpMethod.GET, "/api/books/**").permitAll()  
+                .requestMatchers(HttpMethod.POST, "/api/books/**").permitAll()  
 
                 /*
                  *  Admin-only endpoints
@@ -171,4 +173,15 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
+
+    @Bean
+public WebMvcConfigurer corsConfigurer() {
+    return new WebMvcConfigurer() {
+        @Override
+        public void addCorsMappings(CorsRegistry registry) {
+            registry.addMapping("/**").allowedOrigins("https://ide-bcaaaeeebadfceedcdaacbaba.project.examly.io/proxy/8081/");
+        }
+    };
+}
+
 }
