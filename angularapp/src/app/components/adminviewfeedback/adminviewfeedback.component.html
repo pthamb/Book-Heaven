@@ -28,12 +28,16 @@
     <!-- User Profile Modal -->
     <div class="modal" *ngIf="showModal">
       <div class="modal-content">
-        <h3>User Details</h3>
-        <p>Email: {{ selectedUser?.email }}</p>
-        <p>Username: {{ selectedUser?.username }}</p>
-        <p>Mobile Number: {{ selectedUser?.mobileNumber }}</p>
-        <button class="btn btn-danger" (click)="closeModal()">Close</button>
+        <div class="modal-header">
+          <h3>User Details</h3>
+          <span class="close-icon" (click)="closeModal()">×</span>
+        </div>
+        <div class="modal-body">
+          <p>Email: {{ selectedUser?.email }}</p>
+          <p>Username: {{ selectedUser?.username }}</p>
+          <p>Mobile Number: {{ selectedUser?.mobileNumber }}</p>
+        </div>
       </div>
     </div>
-  </div>
+    
   

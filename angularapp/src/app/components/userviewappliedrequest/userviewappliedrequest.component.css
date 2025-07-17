@@ -1,4 +1,4 @@
-.container {
+/* .container {
     padding: 20px;
     max-width: 900px;
     margin: auto;
@@ -67,5 +67,288 @@
     max-height: 300px;
     object-fit: cover;
     margin-top: 10px;
+  }
+   */
+   .container {
+    max-width: auto;
+    margin: 35px auto 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+    padding: 32px 28px 35px 28px;
+    position: relative;
+    min-height: 460px;
+  }
+  
+  h2 {
+    color: #20242d;
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    margin-bottom: 18px;
+    margin-top: 0;
+    text-align: center;
+  }
+  
+  hr.blue-underline {
+    border: none;
+    height: 4px;
+    width: 100%;
+    background: #3570b0;
+    margin: 0 0 22px 0;
+    border-radius: 2px;
+  }
+  
+  
+  .search-bar {
+    margin-bottom: 22px;
+    margin-left: 0;
+    width: 290px;
+    display: block;
+    padding: 8px 13px;
+    font-size: 1rem;
+    border: 1.6px solid #e0e5ec;
+    border-radius: 6px;
+    background: #f7f9fa;
+    outline: none;
+    transition: border 0.2s;
+    color: #212121;
+  }
+  
+  .search-bar:focus {
+    border-color: #3570b0;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    margin: 0 auto;
+  }
+  
+  th, td {
+    padding: 13px 10px;
+    text-align: left;
+    border-bottom: 1.5px solid #e2e2e2;
+    font-size: 1rem;
+    vertical-align: middle;
+  }
+  
+  th {
+    background-color: #3570b0;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.03rem;
+  }
+  
+  tbody tr:nth-child(even) {
+    background: #f8fafd;
+  }
+  
+  tbody tr:hover {
+    background: #eff6fb;
+    transition: background 0.22s;
+  }
+  
+  td button {
+    margin-right: 8px;
+    padding: 4px 13px;
+    font-size: 0.97rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+    font-weight: 500;
+    transition: background 0.19s, box-shadow 0.13s;
+    display: inline-block;
+    white-space: nowrap;
+    background: #ededed;
+    color: #222;
+  }
+  
+  td button:first-of-type {
+    background: #2979ff;
+    color: #fff;
+    font-weight: 600;
+  }
+  
+  td button:first-of-type:hover {
+    background: #1659b7;
+  }
+  
+  td button:last-of-type {
+    background: #e2393e;
+    color: #fff;
+    font-weight: 600;
+    margin-right: 0;
+  }
+  
+  td button:last-of-type:hover {
+    background: #ad1d22;
+  }
+  
+  p {
+    text-align: center;
+    color: #a63b3b;
+    font-size: 1.03rem;
+    margin-top: 35px;
+    margin-bottom: 0;
+  }
+  
+  /* Modal Styles */
+  .modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(36, 83, 120, 0.15);
+    z-index: 1200;
+  }
+  
+  .modal-content {
+    background: #fff;
+    padding: 32px 36px 28px 36px;
+    border-radius: 14px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.16);
+    min-width: 320px;
+    max-width: 10vw;
+    text-align: center;
+    position: relative;
+  }
+  
+  .close {
+    position: absolute;
+    top: 13px;
+    right: 20px;
+    font-size: 2rem;
+    color: #2979ff;
+    cursor: pointer;
+    font-weight: bold;
+    background: none;
+    border: none;
+    line-height: 1;
+    transition: color 0.18s;
+  }
+  
+  .close:hover {
+    color: #e5393e;
+  }
+  
+  .modal-content h3 {
+    text-align: center;
+    font-size: 1.18rem;
+    color: #2979ff;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 18px;
+    letter-spacing: 0.01em;
+  }
+  
+  .modal-content p {
+    margin: 9px 0;
+    font-size: 1.00rem;
+    line-height: 1.38;
+    color: #232a37;
+  }
+  
+  .modal-content p strong {
+    color: #244086;
+    font-weight: 1000;
+    min-width: 118px;
+    display: inline-block;
+    letter-spacing: 0.01em;
+  }
+
+  
+  
+  .cover-image {
+    display: block;
+    margin: 22px auto 0 auto;
+    max-width: 170px;
+    max-height: 120px;
+    object-fit: cover;
+    border: 1.2px solid #cfd8dc;
+    border-radius: 7px;
+    box-shadow: 0 2px 8px rgba(42,90,120,0.08);
+  }
+  
+  /* Buttons for Delete Confirmation Modal */
+  .modal-content button {
+    margin: 15px 8px 0 0;
+    padding: 8px 26px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1.04rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #2979ff;
+    color: #fff;
+    transition: background 0.17s;
+    outline: none;
+    display: inline-block;
+  }
+  
+  .modal-content button:last-of-type {
+    background: #bdbdbd;
+    color: #263238;
+  }
+  
+  .modal-content button:hover {
+    background: #1659b7;
+  }
+  
+  .modal-content button:last-of-type:hover {
+    background: #8c8c8c;
+    color: #fff;
+  }
+  
+  @media (max-width: 540px) {
+    .modal-content {
+      padding: 14px 2vw 16px 2vw;
+      border-radius: 8px;
+      min-width: 94vw;
+      font-size: 0.98rem;
+    }
+    .modal-content p strong {
+      min-width: 75px;
+      font-size: 0.98rem;
+    }
+    .cover-image {
+      max-width: 97vw;
+      max-height: 23vh;
+    }
+    .modal-content button {
+      width: 98%;
+      margin: 13px 0 0 0;
+      min-width: unset;
+      font-size: 0.99rem;
+      padding: 9px 0;
+    }
+  }
+  
+  
+  /* Responsive Design */
+  @media (max-width: 720px) {
+    .container {
+      max-width: 97vw;
+      padding: 22px 2vw 20px 2vw;
+      border-radius: 10px;
+    }
+    .modal-content {
+      padding: 16px 3vw 19px 3vw;
+      border-radius: 8px;
+      min-width: 50vw;
+    }
+    table, th, td {
+      font-size: 0.97rem;
+    }
+    .search-bar {
+      width: 98%;
+      min-width: 120px;
+    }
   }
   
