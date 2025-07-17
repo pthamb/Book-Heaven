@@ -53,6 +53,7 @@ export class AdminviewbookComponent implements OnInit {
   deleteBook(id:number){
     this.bookService.deleteBook(id).subscribe(() => {
       this.getBooks();
+      alert("deleted Successfully!")
     })
   }
 
@@ -60,8 +61,10 @@ export class AdminviewbookComponent implements OnInit {
  this.rt.navigate(['/adminBook',bookId]);
   }
 
-  showCover(book:Book){
-    this.selectedCoverImage=book.coverImage;
-  }
+  
+showCover(book: Book) {
+  this.selectedCoverImage = 'data:image/jpeg;base64,' + book.coverImage;
+}
+
 
 }
