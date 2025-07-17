@@ -13,5 +13,6 @@ public interface BookService {
     public abstract Optional<Book> getBookById(Long bookId) throws BookException;
     public abstract List<Book> getAllBooks();
     public abstract Book updateBook(Long bookId, Book updatedBook);
+    public abstract Book updateStatus(Long bookId, boolean isAvailable);
     public abstract Book deleteBook(long bookId) throws DuplicateBookException;
 }
