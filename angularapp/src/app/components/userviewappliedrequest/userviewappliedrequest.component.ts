@@ -53,8 +53,11 @@ export class UserviewappliedrequestComponent implements OnInit {
     );
   }
 
+  selectedImage;
+
   showMore(request: BookRentalRequest): void {
     this.selectedRequest = request;
+    this.selectedImage= 'data:image/jpeg;base64,' + request.book.coverImage
     this.showModal = true;
   }
 
