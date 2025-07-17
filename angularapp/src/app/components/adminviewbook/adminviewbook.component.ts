@@ -46,8 +46,30 @@ export class AdminviewbookComponent implements OnInit {
     this.filteredbooks= this.books.filter(a => a.genre.includes(this.searchGenre));
   }
 
-  available(id:Book){
-    id.isAvailable=!id.isAvailable;
+  // available(id:Book){
+  //   id.isAvailable=!id.isAvailable;
+  // }
+
+
+  available(book: Book) {
+    console.log("before:",book.available);
+    if(book.available){
+      book.available=false;
+      
+    }else{
+      book.available=true;
+    }
+    console.log("new Status:", book.available);
+    this.bookService.updateBookAvailability(book.bookId!, book.available).subscribe({
+      next: (updatedBook) => {
+        book.available = updatedBook.available; // Update UI immediately
+        console.log('Book availability updated successfully', updatedBook);
+      },
+      error: (err) => {
+        console.error('Error updating book availability', err);
+        alert('Failed to update availability');
+      }
+    });
   }
 
   deleteBook(id:number){
