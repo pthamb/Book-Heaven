@@ -40,8 +40,19 @@ addBookWithImage(formData: FormData): Observable<any> {
 // }
 
 
+
   updateBook(bookId: number, book: Book): Observable<Book>{
     return this.http.put<Book>(`${this.baseUrl}/books/${bookId}`,book,{headers: this.createAuthHeaders()});
+  }
+
+  updateBookAvailability(bookId:number, isAvailable:boolean):Observable<Book>{
+    return this.http.put<Book>(
+      `${this.baseUrl}/books/${bookId}/status`,
+      isAvailable,
+      {
+        headers: this.createAuthHeaders().set('Content-Type','application/json')
+      }
+    );
   }
 
   deleteBook(bookId: number): Observable<void>{
