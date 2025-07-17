@@ -9,6 +9,7 @@ book:{
     title:string;
     author:string;
     isAvailable:boolean;
+    coverImage: string;
 };
 requestDate: string; 
 returnDate: string;
