@@ -76,5 +76,13 @@
         <a routerLink="/login">Login</a>
       </p>
     </form>
+
+    <div *ngIf="submitted" class="popup mt-4 text-center">
+      <div class="alert alert-success">
+       User Registration Successfull!
+        <br>
+        <button class="btn btn-success mt-2" routerLink="/login" >OK</button>
+      </div>
+    </div>
   </div>
   

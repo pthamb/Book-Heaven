@@ -75,7 +75,7 @@ export class UseraddrequestComponent implements OnInit {
   }
 
   redirectToAppliedRequests(): void {
-    this.rt.navigate(['/userviewappliedrequest'], {
+    this.rt.navigate(['/userviewApplied'], {
       state: {
         rentalRequest: this.rentalRequest,
         book: this.book
