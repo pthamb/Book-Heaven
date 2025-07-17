@@ -38,7 +38,7 @@ export class UseraddrequestComponent implements OnInit {
         bookId: this.book.bookId!,
         title: this.book.title,
         author: this.book.author,
-        isAvailable:this.book.isAvailable
+        isAvailable:this.book.available
       },
       requestDate: new Date().toISOString().split('T')[0],
       returnDate: '',

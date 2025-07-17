@@ -103,5 +103,16 @@ public ResponseEntity<Book> addBookWithImage(@RequestParam("title") String title
    }
 
 
+   @PutMapping("/api/books/{bookId}/status")
+   public ResponseEntity<?> updateStatus(@PathVariable long bookId, @RequestBody boolean isAvailable){
+    Book b = bookService.updateStatus(bookId, isAvailable);
+    if(b!=null){
+        return new ResponseEntity<>(b, HttpStatus.OK);
+    }else{
+        return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+    }
+   }
+
+
 
 }

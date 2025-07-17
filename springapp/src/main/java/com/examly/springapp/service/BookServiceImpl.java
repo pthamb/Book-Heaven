@@ -95,4 +95,16 @@ public class BookServiceImpl implements BookService {
 
     }
 
+    @Override
+    public Book updateStatus(Long bookId, boolean isAvailable) {
+        Optional<Book> b = bRepo.findById(bookId);
+        Book oldBook = null;
+        if(b.isPresent()){
+            oldBook = b.get();
+            oldBook.setAvailable(isAvailable);
+            bRepo.save(oldBook);
+        }
+        return oldBook;
+    }
+
 }

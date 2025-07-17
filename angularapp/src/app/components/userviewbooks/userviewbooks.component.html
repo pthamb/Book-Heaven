@@ -26,9 +26,6 @@
           <td>{{ book.description }}</td>
           <td>{{ book.available ? 'Available' : 'Not Available' }}</td>
           <td>
-            <!-- <button [disabled]="!book.available" (click)="rentBook(book)">
-              {{ book.available ? 'Rent' : 'Rented' }}
-            </button> -->
             <button 
             [disabled]="!book.available || isBookRented(book.bookId!)"
             (click)="rentBook(book)">
