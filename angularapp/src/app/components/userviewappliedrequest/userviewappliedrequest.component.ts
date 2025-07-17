@@ -79,6 +79,7 @@ export class UserviewappliedrequestComponent implements OnInit {
           this.filteredRequests = [...this.requests];
           this.confirmDeleteIndex = null;
           this.showDeleteConfirm = false;
+          alert("Deleted Successfully!")
         }
       );
     }
