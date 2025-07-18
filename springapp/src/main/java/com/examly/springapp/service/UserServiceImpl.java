@@ -16,8 +16,6 @@ import com.examly.springapp.model.LoginDTO;
 import com.examly.springapp.model.User;
 import com.examly.springapp.repository.UserRepo;
 
-import jakarta.jws.soap.SOAPBinding.Use;
-
 @Service
 public class UserServiceImpl implements UserService {
 
@@ -48,7 +46,7 @@ public class UserServiceImpl implements UserService {
             new UsernamePasswordAuthenticationToken(user.getEmail(),user.getPassword()));
         if(authentication.isAuthenticated()){
             UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-            // return jwtUtils.generateToken(userDetails);
+
             String token = jwtUtils.generateToken(userDetails);
 
             User loggedinUser = userRepo.findByEmail(user.getEmail());
