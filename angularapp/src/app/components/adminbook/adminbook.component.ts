@@ -23,6 +23,7 @@ export class AdminbookComponent implements OnInit {
   }
 
   errorMessage='';
+  imageMessage='';
   valid:boolean=false;
   update:boolean=false;
   updatevalid:boolean=false;
@@ -68,12 +69,20 @@ export class AdminbookComponent implements OnInit {
   }
   coverImageFile: File | null = null;
   
-onImage(event: any) {
-  const file: File = event.target.files[0];
-  if (file) {
-    this.coverImageFile = file;
+
+  onImage(event: any) {
+    const file: File = event.target.files[0];
+    const maxSizeInBytes = 1 * 1024 * 1024; // 1MB
+  
+    if (file && file.size > maxSizeInBytes) {
+      this.imageMessage= "*File size should not exceed 1MB";
+      this.coverImageFile = null;
+    } else {
+      this.imageMessage = '';
+      this.coverImageFile = file;
+    }
   }
-}
+  
 
 addBook() {
   if (this.bookForm.valid) {

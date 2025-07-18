@@ -10,9 +10,11 @@
     <div class="dropSearch">
         <label>Genre:</label>
         <select [(ngModel)]="searchGenre" (change)="dropFilter()">
+            <option value="">All</option>
             <option *ngFor="let i of books" >{{i.genre}}</option>
         </select>
     </div>
+    
     <table class="books">
         <thead class="head">
             <tr>
@@ -42,6 +44,7 @@
 
                 </td>
             </tr>
+            <div class="noRecord" *ngIf="filteredbooks.length==0">No Records Found</div>
         </tbody>
     </table>
 

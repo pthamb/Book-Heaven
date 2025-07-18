@@ -16,7 +16,7 @@ export class BookService {
       'Authorization': `Bearer ${token}`
     });
   }
- baseUrl:string='';
+ baseUrl:string='https://ide-bcaaaeeebadfceedcdaacbaba.project.examly.io/proxy/8080/api';
 
   getAllBooks(): Observable<Book[]>{
     return this.http.get<Book[]>(`${this.baseUrl}/books`,{headers: this.createAuthHeaders()});

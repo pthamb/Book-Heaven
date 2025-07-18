@@ -44,6 +44,9 @@
       </div>
   
       <div *ngIf="errorMessage && !update" class="text-danger mb-3">{{ errorMessage }}</div>
+      
+      <small *ngIf="imageMessage" class="text-danger">{{ imageMessage }}</small>
+
   
       <button type="submit" class="btn btn-primary w-100">{{update?'Update Book':'Add Book'}}</button>
     </form>
