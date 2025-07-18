@@ -28,7 +28,7 @@ export class UseraddrequestComponent implements OnInit {
 
     const user = this.userStore.authUser;
 
-    // Initialize rentalRequest as per your model
+    
     this.rentalRequest = {
       user: {
         userId: user?.userId!,
@@ -55,11 +55,11 @@ export class UseraddrequestComponent implements OnInit {
       this.rentalRequest.returnDate = form.value.returnDate;
       this.rentalRequest.comments = form.value.comments;
 
-      // this.rentalRequest.book.available= this.book.available;
+      
       this.bookrentalrequest.addBookRentalRequest(this.rentalRequest).subscribe({
         next: (res) => {
           console.log('Rental request submitted successfully', res);
-          // this.book.available = false;
+          
           this.rentalRequest.book.isAvailable=false;
           this.showSuccessModal = true;
         },

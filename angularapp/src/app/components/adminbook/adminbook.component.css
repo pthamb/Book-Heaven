@@ -1,4 +1,4 @@
-/* Basic reset and typography */
+
 * {
     box-sizing: border-box;
   }
@@ -10,7 +10,7 @@
     color: #333;
   }
   
-  /* Container */
+
   .container {
     max-width: 440px;
     margin: 2rem auto;
@@ -20,7 +20,7 @@
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
   }
   
-  /* Title */
+
   h2 {
     font-weight: 600;
     font-size: 1.5rem;
@@ -29,7 +29,7 @@
     text-align: center;
   }
   
-  /* Form-group compact spacing */
+
   .form-group {
     margin-bottom: 0.8rem;
   }
@@ -48,7 +48,7 @@
     margin-left: 2px;
   }
   
-  /* Inputs & textarea */
+
   input[type="text"],
   input[type="number"],
   input[type="file"],
@@ -67,7 +67,7 @@
     padding: 0.25rem 0.35rem;
   }
   
-  /* Focus style */
+
   input[type="text"]:focus,
   input[type="number"]:focus,
   input[type="file"]:focus,
@@ -77,7 +77,7 @@
     box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
   }
   
-  /* Small error text */
+
   small {
     display: block;
     color: #dc3545;
@@ -86,7 +86,7 @@
     font-size: 0.8rem;
   }
   
-  /* Submit button */
+
   button[type="submit"] {
     background-color: #0d6efd;
     color: white;
@@ -107,14 +107,14 @@
     outline: none;
   }
   
-  /* Popup overlay */
+
   .popup {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: rgba(0, 0, 0, 0.35); /* translucent black overlay */
+    background-color: rgba(0, 0, 0, 0.35); 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -122,7 +122,7 @@
     padding: 1rem;
   }
   
-  /* Success alert inside the popup */
+
   .alert {
     background-color: #d1e7dd;
     border: 1.5px solid #badbcc;
@@ -135,7 +135,7 @@
     text-align: center;
   }
   
-  /* OK button in popup */
+
   .alert button.btn-success {
     background-color: #198754;
     border: none;
@@ -155,7 +155,7 @@
     outline: none;
   }
   
-  /* Responsive for smaller screens */
+
   @media (max-width: 600px) {
     .container {
       margin: 1.5rem 1rem;

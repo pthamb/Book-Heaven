@@ -29,11 +29,6 @@ public class BookController {
     @Autowired
     private BookService bookService;
 
-    // @PostMapping("/api/books")
-    // public Book addBook(@RequestBody Book book){
-    //     return bookService.addBook(book);
-        
-    // }
 
     @PostMapping("/api/books/uploadImage")
 public ResponseEntity<Book> addBookWithImage(@RequestParam("title") String title,

@@ -9,8 +9,7 @@ import { UserStoreService } from 'src/app/heplers/user-store.service';
 })
 export class UsernavComponent implements OnInit {
 
-  // username: string = localStorage.getItem('username') || 'User';
-  // role: string = localStorage.getItem('role') || 'User';
+
 
   constructor(private router: Router, private userStore:UserStoreService) {}
 
