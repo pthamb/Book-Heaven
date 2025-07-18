@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, } from 'rxjs';
 import { Login } from '../models/login.model';
 import { User } from '../models/user.model';
+import { UserStoreService } from '../heplers/user-store.service';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +17,7 @@ export class AuthService {
   private userIdSubject = new BehaviorSubject<number | null>(null);
   userId$ = this.userIdSubject.asObservable();
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private userStore: UserStoreService) { }
 
   register(user:User): Observable<any>{
     return this.http.post<any>(`${this.apiUrl}/register`,user);
@@ -30,6 +31,7 @@ export class AuthService {
     localStorage.removeItem('token');
     this.userRoleSubject.next(null);
     this.userIdSubject.next(null);
+    this.userStore.clearUser();
   }
 
   isAuthenticated():boolean{

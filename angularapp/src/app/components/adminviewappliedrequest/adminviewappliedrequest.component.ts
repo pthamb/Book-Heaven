@@ -66,6 +66,7 @@ clearFilters(): void {
 
 openModal(request: BookRentalRequest): void {
   this.selectedRequest = request;
+  console.log("selectedRequest:",this.selectedRequest);
   this.showModal=true;
 }
 
