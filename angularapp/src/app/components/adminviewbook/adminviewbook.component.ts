@@ -17,6 +17,7 @@ export class AdminviewbookComponent implements OnInit {
  filteredbooks=[];
  searchGenre:any='';
  selectedCoverImage='';
+ showModal:boolean=false;
  
   ngOnInit(): void {
     this.getBooks();
@@ -86,6 +87,10 @@ export class AdminviewbookComponent implements OnInit {
   
 showCover(book: Book) {
   this.selectedCoverImage = 'data:image/jpeg;base64,' + book.coverImage;
+  this.showModal=true;
+}
+closeModal(){
+  this.showModal=false;
 }
 
 

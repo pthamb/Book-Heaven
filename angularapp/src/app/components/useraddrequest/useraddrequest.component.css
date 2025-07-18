@@ -1,4 +1,4 @@
-.container {
+/* .container {
     max-width: 600px;
     margin: auto;
   }
@@ -22,7 +22,7 @@
     padding: 8px 16px;
   }
   
-  /* Modal Styles */
+
   .modal {
     position: fixed;
     top: 0; left: 0;
@@ -48,5 +48,219 @@
     right: 15px;
     font-size: 24px;
     cursor: pointer;
+  }
+   */
+
+   .container {
+    max-width: 355px;
+    margin: 42px auto 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+    padding: 32px 24px 28px 24px;
+    position: relative;
+    text-align: center;
+  }
+  
+  h2 {
+    color: #222;
+    font-size: 1.38rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    margin-bottom: 33px;
+    margin-top: 0;
+  }
+  
+  form {
+    text-align: left;
+    width: 100%;
+  }
+  
+  .form-group {
+    margin-bottom: 22px;
+  }
+  
+  label {
+    color: #242424;
+    font-size: 1.01rem;
+    font-weight: 500;
+    margin-bottom: 7px;
+    display: block;
+  }
+  
+  input[type="date"] {
+    width: 100%;
+    background: #f7f9fa;
+    border: 1.6px solid #dddddd;
+    border-radius: 7px;
+    padding: 8.5px 10px;
+    font-size: 0.99rem;
+    outline: none;
+    box-sizing: border-box;
+    margin-top: 4px;
+    transition: border 0.2s;
+  }
+  
+  input[type="date"]:focus {
+    border-color: #3570b0;
+  }
+  
+  textarea {
+    resize: none;
+    width: 100%;
+    min-height: 80px;
+    border: 1.6px solid #dddddd;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 1rem;
+    background: #f7f9fa;
+    margin-top: 5px;
+    transition: border 0.2s;
+    box-sizing: border-box;
+  }
+  
+  textarea:focus {
+    border-color: #3570b0;
+  }
+  
+  button[type="submit"] {
+    width: 96px;
+    padding: 8px 0;
+    background: #62decb;
+    color: #fff;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.04rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(98,222,203,0.09);
+    margin: 16px 10px 0 0;
+    transition: background 0.16s, box-shadow 0.13s;
+    outline: none;
+    display: inline-block;
+  }
+  
+  button[type="submit"]:hover {
+    background: #44bba7;
+    box-shadow: 0 3px 16px rgba(98,222,203,0.13);
+  }
+  
+  button[type="submit"]:disabled {
+    background: #b6ebe3;
+    color: #eaeaea;
+    cursor: not-allowed;
+  }
+  
+  button[type="button"] {
+    padding: 8px 18px;
+    background: #1677ff;
+    color: #fff;
+    border: none;
+    border-radius: 13px;
+    font-size: 1.04rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-left: 8px;
+    margin-top: 16px;
+    transition: background 0.18s;
+    outline: none;
+  }
+  
+  button[type="button"]:hover {
+    background: #035dd6;
+  }
+  
+  small {
+    font-size: 0.95rem;
+    color: #ce0243;
+    margin-top: 4px;
+    display: block;
+    font-weight: 500;
+  }
+  
+  .modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(36, 83, 120, 0.27);
+  }
+  
+  .modal-content {
+    background: #fff;
+    padding: 30px 38px 22px 38px;
+    border-radius: 14px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.14);
+  }
+  
+  .modal-content p {
+    font-size: 1.13rem;
+    color: #093b26;
+    font-weight: 600;
+    padding-bottom: 9px;
+    margin: 0;
+  }
+  
+  .modal-content button {
+    background: #62decb;
+    color: #fff;
+    border: none;
+    border-radius: 13px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 12px;
+    padding: 9px 26px;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.15s;
+  }
+  
+  .modal-content button:hover {
+    background: #44bba7;
+  }
+  
+  .close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 2rem;
+    color: #3570b0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: color .2s;
+    background: none;
+    border: none;
+    outline: none;
+    line-height: 1;
+  }
+  
+  .close:hover {
+    color: #e53935;
+  }
+  
+  @media (max-width: 460px) {
+    .container {
+      max-width: 97vw;
+      padding: 16px 3vw 20px 3vw;
+      border-radius: 11px;
+    }
+  
+    .modal-content {
+      padding: 18px 4vw 15px 4vw;
+      border-radius: 10px;
+    }
+    button[type="submit"], button[type="button"] {
+      display: block;
+      width: 99%;
+      margin: 14px 0 0 0;
+    }
+    textarea {
+      min-height: 62px;
+    }
   }
   
