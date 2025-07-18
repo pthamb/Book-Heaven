@@ -1,11 +1,7 @@
 package com.examly.springapp.model;
 
 import java.time.LocalDate;
-
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,19 +14,6 @@ public class BookRentalRequest {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     Long rentalId;
-
-    // @ManyToOne
-    // // @JoinColumn(name = "userId")
-    // @JoinColumn(name="id")
-    // @JsonBackReference(value = "user-rental")
-    // private User user;
-
-    // @ManyToOne
-    // // @JoinColumn(name = "bookId") 
-    // @JoinColumn(name = "bookId", referencedColumnName = "id") 
-    // @JsonBackReference(value = "book-rental")
-    // private Book book;
-
 
 
     @ManyToOne

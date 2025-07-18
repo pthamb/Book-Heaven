@@ -15,22 +15,73 @@ import { UserviewbooksComponent } from './components/userviewbooks/userviewbooks
 import { AdminnavComponent } from './components/adminnav/adminnav.component';
 import { UsernavComponent } from './components/usernav/usernav.component';
 import { UseraddrequestComponent } from './components/useraddrequest/useraddrequest.component';
+import { AuthGuard } from './components/authguard/auth.guard';
 
 const routes: Routes = [
   {path:'login',component:LoginComponent},
   {path:'',component:LoginComponent,pathMatch:'full'},
   {path:'register',component:SignupComponent},
-  {path:'bookrentalrequest', component:AdminviewappliedrequestComponent},
-  {path:'adminBook/:bookId',component:AdminbookComponent},
   {path:'home',component:HomePageComponent},
-  {path:'adminBook',component:AdminbookComponent},
-  {path:'adminViewBook',component:AdminviewbookComponent},
-  {path:'adminfeedback',component:AdminviewfeedbackComponent},
-  {path:'useraddFeedback',component:UseraddfeedbackComponent},
-  {path:'useraddrequest',component:UseraddrequestComponent},
-  {path:'userviewApplied',component:UserviewappliedrequestComponent},
-  {path:'userviewBook',component:UserviewbooksComponent},
-  {path:'userviewFeedback',component:UserviewfeedbackComponent},
+
+  {path:'bookrentalrequest', 
+  component:AdminviewappliedrequestComponent,
+  canActivate:[AuthGuard],
+  data:{ role: 'ADMIN'}
+  },
+
+  {path:'adminBook/:bookId',
+  component:AdminbookComponent,
+  canActivate:[AuthGuard],
+  data:{ role: 'ADMIN'}
+  },
+
+  {path:'adminBook',
+  component:AdminbookComponent,
+  canActivate:[AuthGuard],
+  data:{ role: 'ADMIN'}
+  },
+
+  {path:'adminViewBook',
+  component:AdminviewbookComponent,
+  canActivate:[AuthGuard],
+  data:{ role: 'ADMIN'}
+  },
+
+  {path:'adminfeedback',
+  component:AdminviewfeedbackComponent,
+  canActivate:[AuthGuard],
+  data:{ role: 'ADMIN'}
+  },
+
+  {path:'useraddFeedback',
+  component:UseraddfeedbackComponent,
+  canActivate:[AuthGuard],
+  data:{ role: 'USER'}
+  },
+
+  {path:'useraddrequest',
+  component:UseraddrequestComponent,
+  canActivate:[AuthGuard],
+  data:{ role: 'USER'}
+  },
+
+  {path:'userviewApplied',
+  component:UserviewappliedrequestComponent,
+  canActivate:[AuthGuard],
+  data:{ role: 'USER'}
+  },
+
+  {path:'userviewBook',
+  component:UserviewbooksComponent,
+  canActivate:[AuthGuard],
+  data:{ role: 'USER'}
+  },
+
+  {path:'userviewFeedback',
+  component:UserviewfeedbackComponent,
+  canActivate:[AuthGuard],
+  data:{ role: 'USER'}
+  },
   {path:'adminav',component:AdminnavComponent},
   {path:'usernav',component:UsernavComponent},
   {path:'**',component:ErrorComponent},

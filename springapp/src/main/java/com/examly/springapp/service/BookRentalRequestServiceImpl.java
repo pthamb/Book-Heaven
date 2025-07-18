@@ -52,31 +52,20 @@ public class BookRentalRequestServiceImpl implements BookRentalRequestService {
 
         Book book = bookRepo.findById(request.getBook().getBookId()).get();
         
-        // book.setAvailable(request.getBook().isAvailable());
-        // bookRepo.save(book);
-        // request.setBook(book);
         return bookRentalRequestRepo.save(request);
 
     }
 
     @Override
     public BookRentalRequest updateBookRentalRequest(Long requestId,String status) {
-        // Optional<BookRentalRequest> optional = bookRentalRequestRepo.findById(requestId);
-        // if (optional.isPresent()) {
-        //     BookRentalRequest request = optional.get();
-        //     request.setStatus(status);
-        //     return bookRentalRequestRepo.save(request);
-        // }
-        // return null;
 
         Optional<BookRentalRequest> optional = bookRentalRequestRepo.findById(requestId);
         BookRentalRequest oldRequest = null;
         if(optional.isPresent()){
             oldRequest = optional.get();
-            // oldRequest.setRequestDate(request.getRequestDate());
-            // oldRequest.setReturnDate(request.getReturnDate());
+            
             oldRequest.setStatus(status);
-            // oldRequest.setComments(request.getComments());
+    
 
             bookRentalRequestRepo.save(oldRequest);
         }

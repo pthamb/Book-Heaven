@@ -1,11 +1,5 @@
 package com.examly.springapp.config;
-
-import java.util.ArrayList;
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -24,10 +18,6 @@ public class MyUserDetailsService implements UserDetailsService {
         if(user == null){
             throw new UsernameNotFoundException("Invalid email");
         }
-
-        // List<GrantedAuthority> auths= new ArrayList<>();
-        // auths.add(new SimpleGrantedAuthority(user.getUserRole()));
-
         return new UserPrinciple(user);
     }
 }

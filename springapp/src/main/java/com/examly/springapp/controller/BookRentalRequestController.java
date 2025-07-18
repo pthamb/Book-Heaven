@@ -1,9 +1,6 @@
 package com.examly.springapp.controller;
-
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -14,8 +11,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-
-import com.examly.springapp.exceptions.DuplicateBookException;
 import com.examly.springapp.model.BookRentalRequest;
 import com.examly.springapp.service.BookRentalRequestService;
 
@@ -65,20 +60,6 @@ public class BookRentalRequestController {
         return ResponseEntity.status(404).body("Failed");
     }
 
-    // @PutMapping("/api/bookrentalrequest/{id}")
-    // public ResponseEntity<?> updateRentalRequest(@PathVariable long id, 
-    // @RequestBody Map<String, String> body) {
-
-    // String status = body.get("status");
-    // BookRentalRequest updatedRequest = bookrentalservice.updateBookRentalRequest(id, status);
-
-    // if (updatedRequest != null) {
-    //     return ResponseEntity.ok(updatedRequest);
-    // } else {
-    //     return ResponseEntity.notFound().build();
-    // }
-       
-    // }
 
 
     @PutMapping("/api/bookrentalrequest/{id}")
