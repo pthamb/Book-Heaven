@@ -3,7 +3,7 @@
    <app-usernav></app-usernav>
    <div class="container">
     <h2>Applied Book Rental Requests</h2>
-  
+    <hr class="blue-underline">
     <input
       type="text"
       placeholder="Search by Book Title..."
@@ -47,7 +47,7 @@
         <p><strong>Author:</strong> {{ selectedRequest?.book.author }}</p>
         <p><strong>Genre:</strong> {{ selectedRequest?.book.genre }}</p>
         <p><strong>Rental Fee:</strong> {{ selectedRequest?.book.rentalFee | currency }}</p>
-        <p><strong>Description:</strong> {{ selectedRequest?.book.description }}</p>
+        <p id="desc"><strong>Description:</strong> {{ selectedRequest?.book.description }}</p>
         <p><strong>Status:</strong> {{ selectedRequest?.status }}</p>
         <p><strong>Request Date:</strong> {{ selectedRequest?.requestDate }}</p>
         <p><strong>Return Date:</strong> {{ selectedRequest?.returnDate }}</p>
