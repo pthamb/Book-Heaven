@@ -85,7 +85,7 @@ export class UseraddrequestComponent implements OnInit {
   }
 
   goBack(): void {
-    this.rt.navigate(['/userviewbooks']);
+    this.rt.navigate(['/userviewBook']);
   }
 }
 
