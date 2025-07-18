@@ -14,6 +14,7 @@ export class LoginComponent implements OnInit {
   loginForm: FormGroup;
   submitted: boolean = false;
   errorMessage: string = '';
+  passwordVisible: boolean = false;
 
   constructor(
     private fb: FormBuilder,
@@ -30,6 +31,11 @@ export class LoginComponent implements OnInit {
   }
 
   get f() { return this.loginForm.controls; }
+
+  togglePasswordVisibility(): void {
+    this.passwordVisible = !this.passwordVisible;
+  }
+
 
   onSubmit(): void {
     this.submitted = true;
