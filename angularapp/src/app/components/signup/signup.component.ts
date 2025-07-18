@@ -20,6 +20,7 @@ export class SignupComponent implements OnInit {
   signupForm: FormGroup;
   submitted = false;
   errorMessage: string = '';
+  success:boolean=false;
 
   constructor(
     private fb: FormBuilder,
@@ -62,7 +63,7 @@ export class SignupComponent implements OnInit {
     this.authService.register(user).subscribe({
       next: (res) => {
         console.log('User registered successfully', res);
-        this.router.navigate(['/login']);
+        this.success=true;
       },
       error: (err) => {
         console.error('Registration failed', err);
