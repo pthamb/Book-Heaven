@@ -40,7 +40,7 @@
       <div class="form-group mb-4" *ngIf="!update">
         <label for="coverImage">Cover Image<strong style="color: red;">*</strong> </label><br>
         <input type="file" id="coverImage" class="form-control" (change)="onImage($event)" /><br>
-        <!-- <small *ngIf="bookForm.get('coverImage')?.touched && bookForm.get('coverImage')?.invalid && !update">*Cover Image is required.</small> -->
+        
       </div>
   
       <div *ngIf="errorMessage && !update" class="text-danger mb-3">{{ errorMessage }}</div>

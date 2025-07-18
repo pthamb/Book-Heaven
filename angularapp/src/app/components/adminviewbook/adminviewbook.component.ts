@@ -52,9 +52,7 @@ export class AdminviewbookComponent implements OnInit {
    }
   }
 
-  // available(id:Book){
-  //   id.isAvailable=!id.isAvailable;
-  // }
+  
 
 
   available(book: Book) {
@@ -68,7 +66,7 @@ export class AdminviewbookComponent implements OnInit {
     console.log("new Status:", book.available);
     this.bookService.updateBookAvailability(book.bookId!, book.available).subscribe({
       next: (updatedBook) => {
-        book.available = updatedBook.available; // Update UI immediately
+        book.available = updatedBook.available; 
         console.log('Book availability updated successfully', updatedBook);
       },
       error: (err) => {

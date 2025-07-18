@@ -1,6 +1,6 @@
 
 
-/* Container Styling */
+
 .container {
   max-width: auto;
   margin: 30px auto;
@@ -11,7 +11,7 @@
   font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
 }
 
-/* Header */
+
 h2 {
   color: #3570b0;
   text-align: center;
@@ -32,7 +32,7 @@ hr.blue-underline {
   border-radius: 2px;
 }
 
-/* Search and Filter Alignment */
+
 .filtersearch,
 .dropSearch {
   display: inline-block;
@@ -58,7 +58,7 @@ hr.blue-underline {
   min-width: 135px;
 }
 
-/* Table Formatting */
+
 .books {
   width: 100%;
   border-collapse: collapse;
@@ -92,13 +92,13 @@ hr.blue-underline {
   transition: background 0.18s;
 }
 
-/* Status Coloring */
+
 .body td:nth-child(7) {
   font-weight: 600;
 }
 
 
-/* Action Buttons */
+
 .books .edit,
 .books .delete,
 .books .cover,
@@ -126,7 +126,7 @@ hr.blue-underline {
 .books .avail { background: #27ae60; }
 .books .avail:hover { background: #218c51; }
 
-/* Cover Image Modal/Display */
+
 .cover-image-display {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;

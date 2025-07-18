@@ -2,7 +2,7 @@
 <div class="container">
   <h2>Book Rental Requests for Approval</h2>
   <hr class="blue-underline">
-  <!-- Filters -->
+  
   <div class="filters mb-3">
     <input type="text" [(ngModel)]="searchTitle" placeholder="Search by Book Title" (input)="onSearch()" class="form-control mb-2" />
     <select [(ngModel)]="selectedStatus" (change)="onStatusChange()" class="form-select mb-2">
@@ -14,7 +14,7 @@
     <button class="btn btn-secondary" (click)="clearFilters()">Clear Filters</button>
   </div>
 
-  <!-- Rental Requests Table -->
+  
   <table class="table table-striped">
     <thead>
       <tr>
@@ -44,7 +44,7 @@
     </tbody>
   </table>
 
-  <!-- Modal -->
+  
   <div class="custom-modal" *ngIf="showModal">
     <div class="custom-modal-content">
       <div class="custom-modal-header">
