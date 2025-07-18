@@ -24,7 +24,7 @@ hr.blue-underline {
   color: #333;
 }
 
-/* Container Styling */
+
 .container {
   max-width: auto;
   margin: 35px auto;
@@ -36,7 +36,7 @@ hr.blue-underline {
 }
 
 
-/* Table Styles */
+
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -79,7 +79,7 @@ hr.blue-underline {
   text-align: center;
 }
 
-/* "Show Profile" Button Styling */
+
 .table button {
   border: none;
   outline: none;
@@ -97,7 +97,7 @@ hr.blue-underline {
   background: #1566bd;
 }
 
-/* No Data Found Message */
+
 .container p {
   text-align: center;
   color: #b8bbd2;
@@ -107,7 +107,7 @@ hr.blue-underline {
   letter-spacing: 0.2px;
 }
 
-/* Modal Overlay Styling */
+
 .modal {
   position: fixed;
   inset: 0;
@@ -137,7 +137,7 @@ hr.blue-underline {
   flex-direction: column;
 }
 
-/* Modal Header */
+
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -168,7 +168,7 @@ hr.blue-underline {
   margin-bottom: 0;
 }
 
-/* Responsive Design */
+
 @media (max-width: 700px) {
   .container {
     padding: 10px;

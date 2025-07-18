@@ -14,13 +14,13 @@
   
   .navbar a:hover {
     text-decoration: none;
-    color: #f0f0f0; /* Slightly lighter on hover */
+    color: #f0f0f0; 
   }
   
   .navbar-brand {
     font-size: 1.5rem;
     font-weight: bold;
-    flex: 1; /* Pushes everything else to the right */
+    flex: 1; 
   }
   
   .navbar-right {
@@ -45,7 +45,7 @@
   .dropdown-menu {
     display: none;
     position: absolute;
-    background-color: white; /* White background */
+    background-color: white; 
     list-style: none;
     padding: 10px;
     top: 100%;
@@ -58,7 +58,7 @@
   
   
   .dropdown-menu li a {
-    color: black; /* Black text */
+    color: black; 
     text-decoration: none;
     display: block;
     padding: 8px 12px;
@@ -68,7 +68,7 @@
   
   
   .dropdown-menu li a:hover {
-    background-color: #f0f0f0; /* Light gray on hover */
+    background-color: #f0f0f0; 
     color: black;
   }
   

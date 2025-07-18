@@ -50,10 +50,10 @@ export class LoginComponent implements OnInit {
       next: (res) => {
         if (res.token) {
           localStorage.setItem('token', res.token);
-          this.userStore.setUser(res); // Save user in UserStoreService
+          this.userStore.setUser(res); 
           console.log("res:",res);
 
-          // Navigate based on role
+          
           if (res.userRole === 'ADMIN') {
             this.router.navigate(['/home']);
           } else if (res.userRole === 'USER') {

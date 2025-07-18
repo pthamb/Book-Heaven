@@ -45,24 +45,7 @@ export class AdminbookComponent implements OnInit {
   id:number=null;
   
 
-  // addBook(){
-    // if(this.update){
-    //   this.bookService.updateBook(this.id,this.bookForm.value).subscribe(() => {
-             
-    //   })
-    //   this.updatevalid=true;
-    // }
-  //   if(this.bookForm.valid && !this.update){
-  //   this.bookService.addBook(this.bookForm.value).subscribe(()=>{
-   
-  //   })
-  //   this.valid=true;
-
-  // }
-  // else{
-  //   this.errorMessage=" *All Feilds are required";
-  // }
-  // }
+  
 
   goToAdminView(){
     this.rt.navigate(['/adminViewBook'])
@@ -72,7 +55,7 @@ export class AdminbookComponent implements OnInit {
 
   onImage(event: any) {
     const file: File = event.target.files[0];
-    const maxSizeInBytes = 1 * 1024 * 1024; // 1MB
+    const maxSizeInBytes = 1 * 1024 * 1024; 
   
     if (file && file.size > maxSizeInBytes) {
       this.imageMessage= "*File size should not exceed 1MB";
@@ -98,11 +81,7 @@ addBook() {
       formData.append('image', this.coverImageFile);
     }
 
-    // if (this.update) {
-    //   this.bookService.updateBookWithImage(this.id, formData).subscribe(() => {
-    //     this.updatevalid = true;
-    //   });
-    // }
+    
     if(this.update){
       this.bookService.updateBook(this.id,this.bookForm.value).subscribe(() => {
              

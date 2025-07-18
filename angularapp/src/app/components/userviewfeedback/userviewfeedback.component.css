@@ -17,7 +17,7 @@ hr.blue-underline {
   margin: 0 0 22px 0;
   border-radius: 2px;
 }
-/* Container Styling */
+
 .container {
   max-width: auto;
   margin: 35px auto;
@@ -29,7 +29,7 @@ hr.blue-underline {
 }
 
 
-/* Table Styles */
+
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -90,7 +90,7 @@ hr.blue-underline {
   background: #ad1d22;
 }
 
-/* Modal styling */
+
 .modal {
   display: flex;
   align-items: center;
@@ -175,7 +175,7 @@ hr.blue-underline {
   color: #fff;
 }
 
-/* Responsive styles */
+
 @media (max-width: 600px) {
   .container {
     max-width: 99vw;

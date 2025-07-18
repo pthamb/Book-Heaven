@@ -11,10 +11,7 @@ import { AuthService } from 'src/app/services/auth.service';
 })
 export class SignupComponent implements OnInit {
 
-  // constructor() { }
-
-  // ngOnInit(): void {
-  // }
+ 
 
 
   signupForm: FormGroup;
@@ -39,7 +36,7 @@ export class SignupComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  // Custom validator to check if password and confirmPassword match
+  
   passwordMatchValidator(form: FormGroup) {
     return form.get('password').value === form.get('confirmPassword').value
       ? null : { mismatch: true };
