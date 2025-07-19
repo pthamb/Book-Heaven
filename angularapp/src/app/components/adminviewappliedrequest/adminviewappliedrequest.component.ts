@@ -77,18 +77,14 @@ closeModal(): void {
 }
 
 updateStatus(request: BookRentalRequest ,newStatus: string): void {
-  // if (!this.selectedRequest) return;
+  
 
   const updatedRequest = {status: newStatus };
 
   this.rentalService.updateBookRentalRequest(request.rentalId!, newStatus).subscribe({
     next: (res) => {
-     request.status = newStatus; // Update locally for modal view
-      // const index = this.rentalRequests.findIndex(r => r.rentalId === res.rentalId);
-      // if (index !== -1) {
-      //   this.rentalRequests[index].status = newStatus;
-      // }
-      this.applyFilters(); // refresh filters
+     request.status = newStatus; 
+      this.applyFilters(); 
     },
     error: (err) => {
       console.error('Error updating status', err);

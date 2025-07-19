@@ -19,13 +19,13 @@ export class AuthGuard implements CanActivate {
     state: RouterStateSnapshot
   ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 
-    // ✅ Check if user is logged in
+   
     if (!this.userStore.isLoggedIn()) {
       this.router.navigate(['/login']);
       return false;
     }
 
-    // ✅ Check role-based access if route data has 'role'
+    
     const requiredRole = route.data['role'];
     if (requiredRole) {
       const userRole = this.userStore.authUser?.userRole;
@@ -36,7 +36,7 @@ export class AuthGuard implements CanActivate {
       }
     }
 
-    // ✅ Allow navigation
+    
     return true;
   }
 }

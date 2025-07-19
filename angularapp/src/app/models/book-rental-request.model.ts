@@ -13,6 +13,6 @@ book:{
 };
 requestDate: string; 
 returnDate: string;
-status: string; // Status of the request (e.g., Pending, Approved, Returned)
+status: string; 
 comments: string;
 }

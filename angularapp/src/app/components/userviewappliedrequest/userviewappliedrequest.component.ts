@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-// import { log } from 'console';
 import { UserStoreService } from 'src/app/heplers/user-store.service';
 import { BookRentalRequest } from 'src/app/models/book-rental-request.model';
 import { Book } from 'src/app/models/book.model';
