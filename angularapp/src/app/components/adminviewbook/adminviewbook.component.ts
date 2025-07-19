@@ -37,7 +37,7 @@ export class AdminviewbookComponent implements OnInit {
       this.getBooks();
     }
     else{
-   this.filteredbooks= this.books.filter(a => a.title.includes(this.searchTitle));
+   this.filteredbooks= this.books.filter(a => a.title.toLowerCase().includes(this.searchTitle.toLowerCase()));
   
 
     }

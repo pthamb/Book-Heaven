@@ -14,7 +14,7 @@
   .signup-container::before {
     content: "BookHeaven";
     flex: 1;
-    background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+    background-image: url('https://res.cloudinary.com/dtjjgiitl/image/upload/q_auto:good,f_auto,fl_progressive/v1752898248/ucsr3k9xtvgtvt6apfkw.jpg');
     background-size: cover;
     background-position: center;
     position: relative;

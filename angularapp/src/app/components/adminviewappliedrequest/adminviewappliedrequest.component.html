@@ -11,7 +11,7 @@
       <option value="Approved">Approved</option>
       <option value="Rejected">Rejected</option>
     </select>
-    <button class="btn btn-secondary" (click)="clearFilters()">Clear Filters</button>
+   
   </div>
 
   
@@ -41,9 +41,10 @@
           <button *ngIf="req.status !== 'Rejected'" class="btn btn-danger btn-sm ms-1" (click)="updateStatus(req,'Rejected')">Reject</button>
         </td>
       </tr>
+      
     </tbody>
   </table>
-
+  <p *ngIf="filteredRequests.length==0">No Records Found</p>
   
   <div class="custom-modal" *ngIf="showModal">
     <div class="custom-modal-content">

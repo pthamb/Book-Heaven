@@ -18,6 +18,7 @@ export class SignupComponent implements OnInit {
   submitted = false;
   errorMessage: string = '';
   success:boolean=false;
+  userRole;
 
   constructor(
     private fb: FormBuilder,
@@ -56,6 +57,8 @@ export class SignupComponent implements OnInit {
       password: this.signupForm.value.password,
       userRole: this.signupForm.value.role
     };
+
+    this.userRole=user.userRole;
 
     this.authService.register(user).subscribe({
       next: (res) => {
