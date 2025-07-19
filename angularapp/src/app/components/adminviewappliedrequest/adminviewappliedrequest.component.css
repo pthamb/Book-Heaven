@@ -216,3 +216,12 @@ hr.blue-underline {
     padding: 7px 3px;
   }
 }
+
+.container p {
+  text-align: center;
+  color: #b8bbd2;
+  font-size: 1.08rem;
+  margin: 25px 0;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}

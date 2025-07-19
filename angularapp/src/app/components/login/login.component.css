@@ -1,149 +1,212 @@
-/* Login Container Centering and Card Background */
-.login-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 88vh;
-    background: #f7fafd;
-  }
-  
-  .login-container form {
-    background: #fff;
-    border-radius: 14px;
-    box-shadow: 0 4px 32px rgba(30, 43, 67, 0.13), 0 2px 8px rgba(0,0,0,0.09);
-    padding: 40px 38px 28px 38px;
-    min-width: 340px;
-    max-width: 96vw;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  
-  /* Form Heading */
-  .login-container h2 {
-    text-align: center;
-    font-size: 2rem;
-    color: #283353;
-    font-weight: 600;
-    margin-bottom: 19px;
-    letter-spacing: 0.7px;
-  }
-  
-  /* Form Group Styling */
-  .form-group {
-    margin-bottom: 18px;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .form-group label {
-    color: #415187;
-    font-size: 1.08rem;
-    margin-bottom: 8px;
-    font-weight: 500;
-    letter-spacing: 0.2px;
-  }
-  
-  .form-control {
-    padding: 10px 14px;
-    border: 1.4px solid #dadfea;
-    border-radius: 7px;
-    font-size: 1.03rem;
-    background: #f5fafd;
-    color: #222;
-    margin-bottom: 4px;
-    transition: border 0.15s;
-    outline: none;
-  }
-  
-  .form-control:focus {
-    border-color: #32a5e7;
-  }
-  
-  .error {
-    color: #ef4444;
-    font-size: 0.99rem;
-    margin: 5px 0 0 2px;
-    font-weight: 500;
-  }
-  
-  /* Primary Button */
-  .btn.btn-primary {
-    width: 100%;
-    padding: 10px 0;
-    background: #387dca;
-    color: #fff;
-    font-size: 1.11rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 7px;
-    box-shadow: 0 2px 10px rgba(30,90,170,0.08);
-    cursor: pointer;
-    transition: background 0.16s;
-    margin-top: 10px;
-    margin-bottom: 7px;
-    letter-spacing: 0.5px;
-  }
-  
-  .btn.btn-primary:hover {
-    background: #266cb0;
-  }
-  
-  /* Signup Link and Message */
-  .login-container p {
-    text-align: center;
-    color: #374151;
-    font-size: 1.03rem;
-    margin: 17px 0 0 0;
-    letter-spacing: 0.1px;
-  }
-  
-  .login-container a {
-    color: #2080e9;
-    text-decoration: none;
-    font-weight: 500;
-    margin-left: 3px;
-    transition: color 0.13s;
-  }
-  .login-container a:hover {
-    text-decoration: underline;
-    color: #12558c;
-  }
-  
-  /* Responsive Adjustments */
-  @media (max-width: 520px) {
-    .login-container form {
-      padding: 14px 7vw 16px 7vw;
-      min-width: 0;
-    }
-    .login-container h2 {
-      font-size: 1.38rem;
-    }
-    .form-group label {
-      font-size: 1rem;
-    }
-    .btn.btn-primary {
-      font-size: 1rem;
-    }
-  }
-  /* Password Eye Icon Styles */
-.password-input-wrapper {
-  position: relative;
+/* Reset and base typography */
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Container with flexbox layout for left and right */
+.container {
+  max-width: 900px;
+  height: 500px;
+  margin: 3rem auto;
   display: flex;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+/* Left panel with background image and branding */
+.left {
+  flex: 1;
+  position: relative;
+  background: url('https://res.cloudinary.com/dtjjgiitl/image/upload/q_auto:good,f_auto,fl_progressive/v1752898248/ucsr3k9xtvgtvt6apfkw.jpg') center/cover no-repeat;
+  filter: brightness(0.85);
+  
+  display: flex;
+  justify-content: center;
   align-items: center;
 }
 
-.password-input-wrapper input {
+.branding {
+  position: absolute;
+  color: white;
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.75);
+  user-select: none;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+/* Right panel: centered login form container */
+.right {
   flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 2rem;
+  background: #fff;
+}
+
+/* Login container card */
+.login-container {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  padding: 2.4rem 2.5rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+/* Form heading */
+.login-container h2 {
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 1.75rem;
+  color: #212529;
+  user-select: none;
+  text-align: center;
+}
+
+/* Form groups spacing */
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+/* Labels */
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+  color: #212529;
+  user-select: none;
+}
+
+/* Inputs styling: subtle underline style */
+.form-control {
+  width: 100%;
+  font-size: 1rem;
+  padding: 7px 6px 6px;
+  border: none;
+  border-bottom: 2px solid #bbc1c9;
+  outline: none;
+  transition: border-color 0.3s ease;
+  font-family: inherit;
+  color: #212529;
+  background-color: transparent;
+  box-sizing: border-box;
+  border-radius: 0; /* no rounding */
+}
+
+.form-control:focus {
+  border-bottom-color: #0d6efd;
+}
+
+/* Password input wrapper to position toggle icon */
+.password-input-wrapper {
+  position: relative;
 }
 
 .toggle-password-visibility {
   position: absolute;
-  right: 12px;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  user-select: none;
+  fill: #555;
+  width: 20px;
+  height: 20px;
+  transition: fill 0.3s ease;
 }
 
+.toggle-password-visibility:hover {
+  fill: #0d6efd;
+}
+
+/* Error messages styling */
+.error {
+  color: #dc3545;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  font-weight: 600;
+  user-select: none;
+}
+
+/* Login button */
+.btn-primary {
+  width: 100%;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  padding: 11px 0;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+  user-select: none;
+  margin-top: 1rem;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #084cdf;
+  outline: none;
+}
+
+/* Link below form */
+form p {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+  user-select: none;
+}
+
+form p a {
+  color: #0d6efd;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+form p a:hover,
+form p a:focus {
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Responsive: stack vertical on narrow screens */
+@media (max-width: 700px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+    max-width: 360px;
+    margin: 2rem auto;
+  }
   
+  .left {
+    height: 220px;
+    flex: none;
+  }
+  
+  .right {
+    padding: 2rem 1.5rem;
+    flex: none;
+  }
+  
+  .login-container {
+    max-width: 100%;
+    padding: 2rem 1.8rem;
+  }
+}

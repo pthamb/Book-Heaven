@@ -4,7 +4,7 @@
     <hr class="blue-underline">
     <div class="filtersearch">
         <label>Search by:</label>
-        <input [(ngModel)]="searchTitle" (change)="searchFilter()">
+        <input [(ngModel)]="searchTitle" placeholder="Search by Book Title" (input)="searchFilter()">
 
     </div>
     <div class="dropSearch">
@@ -29,8 +29,8 @@
         </tr>
         </thead>
         <tbody class="body">
-            <tr *ngFor="let i of filteredbooks">
-                <td>{{i.bookId}}</td>
+            <tr *ngFor="let i of filteredbooks; let n = index">
+                <td>{{n + 1}}</td>
                 <td>{{i.title}}</td>
                 <td>{{i.author}}</td>
                 <td>{{i.genre}}</td>
@@ -44,14 +44,16 @@
 
                 </td>
             </tr>
-            <div class="noRecord" *ngIf="filteredbooks.length==0">No Records Found</div>
+            
         </tbody>
     </table>
 
-
+    <p *ngIf="filteredbooks.length==0">No Records Found</p>
     
     <div class="cover-image-display" *ngIf="selectedCoverImage && showModal">
+        <div class="modal-content">
         <button class="btn-close" (click)="closeModal()">×</button>
       <img [src]="selectedCoverImage" alt="Book Cover"/>
+    </div>
     </div>
 </div>

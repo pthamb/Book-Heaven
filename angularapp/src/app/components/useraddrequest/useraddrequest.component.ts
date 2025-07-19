@@ -71,9 +71,7 @@ export class UseraddrequestComponent implements OnInit {
     }
   }
 
-  closeSuccessModal(): void {
-    this.showSuccessModal = false;
-  }
+  
 
   redirectToAppliedRequests(): void {
     this.rt.navigate(['/userviewApplied'], {

@@ -49,9 +49,7 @@ export class UseraddfeedbackComponent implements OnInit {
     }
   }
 
-  closeModal(): void {
-    this.showSuccessModal = false;
-  }
+ 
 
   ngOnInit(): void {
   }
